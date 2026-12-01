@@ -1,6 +1,7 @@
 import logging
 
-from gradebook.parsing import PASS_MARK
+from .parsing import PASS_MARK
+
 
 log = logging.getLogger(__name__)
 

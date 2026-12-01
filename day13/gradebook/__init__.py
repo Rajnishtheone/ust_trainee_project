@@ -1,2 +1,2 @@
-from gradebook.grading import grade, passing
-from gradebook.parsing import parse_line
+from .grading import grade, passing
+from .parsing import PASS_MARK, parse_line
