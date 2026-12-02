@@ -1,10 +1,9 @@
 # UST Pre-Onboarding 2026 — Python Full-Stack (Sprint 1 Hands-On)
 
 **Trainee:** Rajnish Kumar (Pod 15)  
-**Program:** UST Pre-Onboarding 2026 — G A Menon Academy  
+**Program:** UST Pre-Onboarding 2026 
 **Repository:** `bootcamp-hackerearth/Batch-Nov-2026-15`  
 **Branch:** `Rajnish_Pod15_Handon_Sprint1` (Daily Hands-On & Assignments)  
-**Sprint 1 Window:** 16 Nov 2026 – 04 Dec 2026 (External Review #1: 07 Dec 2026)  
 **Focus:** Modular Python Architecture, Type Safety (`mypy`), Automated Testing (`pytest`), and CLI Engineering
 
 ## Repository Structure
