@@ -32,8 +32,9 @@ class Trainee:
 TRAINEES: list[Trainee] = [
     Trainee(1, 'Alice', 92),
     Trainee(2, 'Bob', 55),
+    Trainee(3, 'Charlie', 78),
 ]
-_next_id = 3
+_next_id = 4
 
 
 def success(data=None, message: str | None = None, code: int = 200):
@@ -69,7 +70,42 @@ def find_trainee(trainee_id: int) -> Trainee | None:
 
 @trainees_bp.route('', methods=['GET'])
 def list_trainees():
-    return success(data=[t.to_dict() for t in TRAINEES])
+    status = request.args.get('status')
+    sort_by = request.args.get('sort_by')  # Stretch
+    page = request.args.get('page', default=1, type=int)
+    per_page = request.args.get('per_page', default=10, type=int)
+
+    if page < 1 or per_page < 1:
+        return failure('page and per_page must be positive integers', code=400)
+
+    # 1. Filter FIRST
+    if status == 'passing':
+        filtered = [t for t in TRAINEES if t.score >= 60]
+    else:
+        filtered = list(TRAINEES)
+
+    # 2. Sort SECOND (Stretch: ?sort_by=score or ?sort_by=name)
+    if sort_by is not None:
+        if sort_by == 'score':
+            filtered = sorted(filtered, key=lambda t: t.score, reverse=True)
+        elif sort_by == 'name':
+            filtered = sorted(filtered, key=lambda t: t.name.lower())
+        else:
+            return failure("sort_by must be 'score' or 'name'", code=400)
+
+    # 3. Paginate LAST so 'total' reflects the filtered count
+    total = len(filtered)
+    start = (page - 1) * per_page
+    page_items = filtered[start:start + per_page]
+
+    return jsonify({
+        'status': 'success',
+        'data': [t.to_dict() for t in page_items],
+        'message': None,
+        'page': page,
+        'per_page': per_page,
+        'total': total,
+    }), 200
 
 
 @trainees_bp.route('/<int:trainee_id>', methods=['GET'])
@@ -88,7 +124,6 @@ def create_trainee():
     if error:
         return failure(error, code=400)
 
-    # Stretch: 409 Conflict if name already exists (case-insensitive)
     clean_name = data['name'].strip().lower()
     if any(t.name.lower() == clean_name for t in TRAINEES):
         return failure('trainee with this name already exists', code=409)
@@ -153,12 +188,44 @@ def delete_trainee(trainee_id: int):
     return '', 204
 
 
-# Assignment 3 - PUT vs PATCH with {'score': 85}:
+# ===========================================================================
+# Recorded Test Outputs & Reflections (Day 18 Assignments 1-4)
+# ===========================================================================
+# Assignment 1 - Task 1 (get_json):
+#   POST with json={'name': 'Alice', 'score': 92} -> 200 {'received': {'name': 'Alice', 'score': 92}}
+#   POST without body -> 200 {'received': None}
+#
+# Assignment 1 - Task 2 (4 distinct validation failures):
+#   1. POST (no body) -> 400 {'status': 'error', 'data': None, 'message': 'request body must be valid JSON'}
+#   2. POST {} -> 400 {'status': 'error', 'data': None, 'message': 'name and score are required fields'}
+#   3. POST {'name': '', 'score': 80} -> 400 {'status': 'error', 'data': None, 'message': 'name must be a non-empty string'}
+#   4. POST {'name': 'Alice', 'score': 200} -> 400 {'status': 'error', 'data': None, 'message': 'score must be 0-100, got 200'}
+#
+# Assignment 1 Reflection:
+#   At an HTTP boundary, invalid client payloads are expected control flow rather than
+#   exceptional runtime failures. Returning `str | None` keeps validation pure and decoupled
+#   from Flask's request context, avoids try/except overhead, and guarantees the route
+#   maps bad input cleanly to a 400 response instead of risking an unhandled 500 crash.
+#
+# Assignment 2 - Task 1 (Envelope shape comparison):
+#   Success: {"status": "success", "data": {"id": 1, "name": "Alice", "score": 92, "joined": "..."}, "message": null}
+#   Failure: {"status": "error", "data": null, "message": "trainee not found"}
+#
+# Assignment 2 - Task 2 (Raw dataclass serialisation error):
+#   jsonify(TRAINEES[0]) -> TypeError: Object of type Trainee is not JSON serializable
+#
+# Assignment 2 Reflection:
+#   Route handlers never read dataclass internals directly—they only call `t.to_dict()`.
+#   Next week, when a SQLAlchemy model replaces the dataclass with the same attributes
+#   (`id`, `name`, `score`, `joined`) and the same `to_dict()` method, every route and
+#   envelope helper continues working without any changes.
+#
+# Assignment 3 - PUT vs PATCH with partial payload {'score': 85}:
 #   PUT /api/v1/trainees/1 {'score': 85} -> 400 {'status': 'error', 'data': None, 'message': 'name and score are required fields'}
 #   PATCH /api/v1/trainees/1 {'score': 85} -> 200 {'status': 'success', 'data': {'id': 1, 'name': 'Alice', 'score': 85, ...}, 'message': 'trainee updated'}
 #
 # Assignment 3 Stretch (409 vs 400):
-#   400 Bad Request means the payload itself is malformed or violates field/type rules.
+#   400 Bad Request means the request payload itself is malformed or violates field/type rules.
 #   409 Conflict fits duplicate names because the JSON payload is valid on its own, but
 #   creating it conflicts with the current state of existing server resources.
 #
@@ -166,3 +233,15 @@ def delete_trainee(trainee_id: int):
 #   Duplicating the lookup across routes means updating four separate places next week
 #   when `next(...)` becomes `db.session.get(Trainee, trainee_id)`—risking inconsistent
 #   404 responses, differing error messages, or missed database query changes.
+#
+# Assignment 4 - Wrong vs Right Order (?status=passing&page=1&per_page=1):
+#   Wrong (paginate first, then filter): total falsely reported 3 (whole store size)
+#   even though only 2 trainees had score >= 60.
+#   Right (filter first, then paginate):
+#   GET /api/v1/trainees?status=passing&page=1&per_page=1
+#   -> {'status': 'success', 'data': [{'id': 1, 'name': 'Alice', 'score': 92, ...}], 'message': None, 'page': 1, 'per_page': 1, 'total': 2}
+#
+# Assignment 4 Reflection:
+#   Clients calculate total pages as `ceil(total / per_page)`. If `total` reports the
+#   unfiltered store size instead of the filtered count, pagination controls render extra
+#   page numbers that lead to blank/empty pages when clicked.
