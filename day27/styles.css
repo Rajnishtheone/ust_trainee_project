@@ -108,3 +108,337 @@ blockquote {
 .tie-blue-second {
   color: #1D4ED8;            /* WINS because it appears later */
 }
+
+/* ============================================================================
+ * Assignment 2: Deliberate Selectors, Pseudo-Classes, Combinators & ::before
+ *
+ * Descendant vs Child Combinator on the SAME parent (`nav`):
+ *   - `nav > ul` (child combinator): matches ONLY a <ul> that is a DIRECT child
+ *     of <nav>. A nested <ul> inside a submenu wrapper would NOT match.
+ *   - `nav a` (descendant combinator): matches EVERY <a> inside <nav> at ANY
+ *     nesting depth (here: nav > ul > li > a).
+ *
+ * Why `#main-content` is the ONE portal ID selector:
+ *   It is the genuinely page-unique skip-link landmark from Day 26. Every other
+ *   layout/visual hook uses a reusable class (like `.card` or `.site-header`)
+ *   so styling can be shared across pages without duplicating ID rules.
+ *   (IDs `#cascade-winner` / `#cascade-winner-rev` above exist solely for the
+ *   Assignment 1 specificity proof.)
+ * ============================================================================ */
+
+/* Skip link: first focusable element, revealed on keyboard Tab */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 10px 16px;
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus-visible {
+  left: 12px;
+  top: 12px;
+}
+
+/* Focus outline discipline from Day 26 (outline sits outside box model) */
+:focus-visible {
+  outline: 2px solid #0F6E56;
+  outline-offset: 2px;
+}
+
+/* Reusable layout container & header/footer classes */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+  padding-top: 16px;
+  margin-bottom: 24px;
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+/* TYPE selector: every <nav> */
+nav {
+  background-color: #1B3A6B;
+  padding-bottom: 12px;
+}
+
+/* CHILD combinator: direct <ul> child of <nav> ONLY */
+nav > ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* DESCENDANT combinator: any <a> nested inside <nav> at any depth */
+nav a {
+  display: inline-block;
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  background-color: #2C5282;
+  text-decoration: underline;
+}
+
+/* Attribute selector targeting active nav state */
+nav a[aria-current="page"] {
+  background-color: #0F6E56;
+  color: #FFFFFF;
+}
+
+/* ID selector: the ONE genuine page-unique landmark from Day 26 */
+#main-content {
+  scroll-margin-top: 16px;
+}
+
+/* Reusable CLASS selector for card containers across all pages */
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.card > h2 {
+  color: #1B3A6B;
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: #1B3A6B;
+  font-size: 1.05rem;
+  margin: 12px 0 6px;
+}
+
+.card p {
+  margin-bottom: 10px;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  color: #4B5563;
+  margin-bottom: 12px;
+}
+
+/* Lists & definition list spacing (restored after universal reset) */
+.plain-list {
+  padding-left: 20px;
+  margin: 8px 0 12px;
+}
+
+.plain-list li {
+  margin-bottom: 4px;
+}
+
+dl.meta-list {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 8px 16px;
+  margin: 12px 0 16px;
+}
+
+dl.meta-list dt {
+  font-weight: 700;
+  color: #1B3A6B;
+}
+
+/* Tables + structural pseudo-class zebra striping */
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: #1B3A6B;
+  margin-bottom: 8px;
+}
+
+thead th {
+  background-color: #EBF4FF;
+  color: #1B3A6B;
+}
+
+tbody th {
+  background-color: #F9FAFB;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) td,
+tbody tr:nth-child(even) th {
+  background-color: #F3F4F6;
+}
+
+tfoot td {
+  background-color: #EDF2F7;
+  font-weight: 700;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell a {
+  margin-right: 10px;
+  font-weight: 600;
+}
+
+/* Forms & ATTRIBUTE selectors */
+fieldset {
+  border: 1px solid #9CA3AF;
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+legend {
+  font-weight: 700;
+  color: #1B3A6B;
+  padding: 0 6px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field input[type="date"],
+.field select {
+  width: 100%;
+  max-width: 420px;
+  padding: 8px 10px;
+  border: 1px solid #6B7280;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #111827;
+  background-color: #FFFFFF;
+}
+
+input[required],
+select[required] {
+  border-left: 3px solid #92580A;
+}
+
+input[type="email"] {
+  border-color: #0F6E56;
+}
+
+/* Stretch: Pure-CSS red asterisk via ::before on labels preceding required controls.
+ * (<input> is a void element, so ::before attaches to its <label> without extra HTML.) */
+.field label:has(+ input[required])::before,
+.field label:has(+ select[required])::before {
+  content: "* ";
+  color: #B91C1C;
+  font-weight: 700;
+}
+
+/* External link attribute selector + ::after cue */
+a[target="_blank"]::after {
+  content: " (external)";
+  font-size: 0.85em;
+}
+
+.inline-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 18px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 0.88rem;
+  color: #4B5563;
+  margin-top: 4px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #1B3A6B;
+}
+
+.btn-primary {
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #142B52;
+  text-decoration: none;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #1B3A6B;
+}
+
+.btn-secondary:hover {
+  background-color: #EBF4FF;
+  text-decoration: none;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border: 1px solid #B91C1C;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #B91C1C;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.icon-btn:hover {
+  background-color: #FEF2F2;
+}
+
+.site-footer {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid #D1D5DB;
+  font-size: 0.92rem;
+  color: #4B5563;
+}

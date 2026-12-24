@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainees — UST ELEVATE Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html" aria-current="page">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_cascade.html">Cascade</a></li>
+          <li><a href="assignment3_box_model.html">Box Model</a></li>
+          <li><a href="assignment4_reset_overflow.html">Reset &amp; Overflow</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="card">
+      <h2>All Trainees</h2>
+      <p class="lead">Wrapped in <code>.gradebook-wrapper</code> so narrow screens scroll horizontally only when needed.</p>
+      <p><a href="trainee-create.html" class="btn btn-primary">+ Add New Trainee</a></p>
+
+      <div class="gradebook-wrapper">
+        <table>
+          <caption>Sprint 1 &amp; Sprint 2 — Trainee Gradebook</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Score</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alice Johnson</th>
+              <td>Sprint1-Batch</td>
+              <td>92</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=1" aria-label="View details for Alice Johnson">View</a>
+                <a href="trainee-edit.html?id=1" aria-label="Edit Alice Johnson">Edit</a>
+                <button type="button" class="icon-btn" aria-label="Delete Alice Johnson">&#x2715;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bob Verma</th>
+              <td>Sprint1-Batch</td>
+              <td>68</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=2" aria-label="View details for Bob Verma">View</a>
+                <a href="trainee-edit.html?id=2" aria-label="Edit Bob Verma">Edit</a>
+                <button type="button" class="icon-btn" aria-label="Delete Bob Verma">&#x2715;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Charlie Nair</th>
+              <td>Sprint2-Batch</td>
+              <td>78</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=3" aria-label="View details for Charlie Nair">View</a>
+                <a href="trainee-edit.html?id=3" aria-label="Edit Charlie Nair">Edit</a>
+                <button type="button" class="icon-btn" aria-label="Delete Charlie Nair">&#x2715;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Priya Menon</th>
+              <td>Sprint2-Batch</td>
+              <td>86</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=4" aria-label="View details for Priya Menon">View</a>
+                <a href="trainee-edit.html?id=4" aria-label="Edit Priya Menon">Edit</a>
+                <button type="button" class="icon-btn" aria-label="Delete Priya Menon">&#x2715;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Rohan Das</th>
+              <td>Sprint2-Batch</td>
+              <td>76</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=5" aria-label="View details for Rohan Das">View</a>
+                <a href="trainee-edit.html?id=5" aria-label="Edit Rohan Das">Edit</a>
+                <button type="button" class="icon-btn" aria-label="Delete Rohan Das">&#x2715;</button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2">Average Score (5 trainees)</td>
+              <td colspan="2">80.0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 27 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
