@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio &amp; Video — Trainee Portal</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a202c; }
+    nav a { margin-right: 1rem; color: #2b6cb0; text-decoration: none; font-weight: 600; }
+    figure { margin: 1.5rem 0; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; }
+    video { max-width: 100%; height: auto; border-radius: 6px; background: #0f172a; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Demo Recordings &amp; Audio Updates</h1>
+    <nav aria-label="Primary navigation">
+      <a href="assignment1_links.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="about.html">About</a>
+      <a href="assignment2_images.html">Images</a>
+      <a href="assignment3_media.html">Media</a>
+      <a href="assignment4_table.html">Gradebook</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Sprint 2 Review Video</h2>
+      <figure>
+        <video controls width="640" height="360" poster="assets/video-poster.svg">
+          <!--
+            Stretch (multiple source formats):
+            Offering both MP4 (H.264) and WebM (VP9/AV1) allows each browser to select the
+            codec it decodes natively, reducing playback incompatibility across platforms.
+          -->
+          <source src="media/sprint2-demo.mp4" type="video/mp4">
+          <source src="media/sprint2-demo.webm" type="video/webm">
+
+          <!--
+            Captions track:
+            Links a WebVTT subtitle file so deaf, hard-of-hearing, muted-environment, or
+            non-native viewers can read synchronized dialogue and key audio cues directly
+            inside the native video player.
+          -->
+          <track kind="captions" src="media/captions-en.vtt" srclang="en" label="English" default>
+
+          Your browser does not support HTML5 video. You can download the recording from the cohort portal.
+        </video>
+        <figcaption>Sprint 2 external review walkthrough (placeholder media paths referenced).</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Cohort Audio Announcement</h2>
+      <audio controls>
+        <source src="media/announcement.mp3" type="audio/mpeg">
+        <source src="media/announcement.ogg" type="audio/ogg">
+        Your browser does not support HTML5 audio playback.
+      </audio>
+    </section>
+  </main>
+
+  <!--
+    Reflection (Why fallback text inside <video> matters):
+    Fallback text supports legacy browsers, locked-down environments, embedded viewers, or
+    text-based tools that lack HTML5 video playback. Instead of leaving an invisible dead box,
+    it explains clearly what is missing and gives users an alternative way to reach the content.
+  -->
+</body>
+</html>
