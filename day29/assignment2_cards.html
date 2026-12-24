@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrapping Card Row — Day 29 Assignment 2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="brand">UST ELEVATE Portal</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="assignment2_cards.html" aria-current="page">Card Row</a></li>
+        <li><a href="assignment3_sidebar.html">Sidebar</a></li>
+        <li><a href="trainees.html">Trainees</a></li>
+        <li><a href="empty-state.html">Empty State</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="section-block">
+      <h2>1. Wrapping Card Row (<code>flex: 1 1 250px</code> + <code>gap</code>)</h2>
+      <p class="lead">
+        Resize to <strong>375px</strong> (1/row), <strong>768px</strong> (2/row), and
+        <strong>1024px</strong> (3/row). Notice no margin hacks are used anywhere.
+      </p>
+      <div class="card-row">
+        <article class="card">
+          <div class="card-meta-row"><h3>Alice Johnson</h3><span class="status-label">Sprint 1</span></div>
+          <p>Score: <strong>92</strong></p>
+          <p class="lead">Python CLI &amp; Flask API complete.</p>
+        </article>
+        <article class="card">
+          <div class="card-meta-row"><h3>Bob Verma</h3><span class="status-label">Sprint 1</span></div>
+          <p>Score: <strong>68</strong></p>
+          <p class="lead">Working on SQLAlchemy query optimization.</p>
+        </article>
+        <article class="card">
+          <div class="card-meta-row"><h3>Charlie Nair</h3><span class="status-label">Sprint 2</span></div>
+          <p>Score: <strong>78</strong></p>
+          <p class="lead">Completed Day 24 pytest suite.</p>
+        </article>
+        <article class="card">
+          <div class="card-meta-row"><h3>Priya Menon</h3><span class="status-label">Sprint 2</span></div>
+          <p>Score: <strong>86</strong></p>
+          <p class="lead">Accessible forms &amp; WCAG audit done.</p>
+        </article>
+        <article class="card">
+          <div class="card-meta-row"><h3>Rohan Das</h3><span class="status-label">Sprint 2</span></div>
+          <p>Score: <strong>76</strong></p>
+          <p class="lead">Styling navbar and card grid.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>2. Stretch: <code>align-content: flex-start</code> vs Default</h2>
+      <p class="lead">
+        With <code>min-height: 26rem</code>, wrapped lines pack tightly at the top below
+        instead of stretching to fill the container's vertical space.
+      </p>
+      <div class="card-row-tall pack-top">
+        <div class="card"><h3>Line 1 &mdash; Card A</h3><p>Compact row packed at top.</p></div>
+        <div class="card"><h3>Line 1 &mdash; Card B</h3><p>Compact row packed at top.</p></div>
+        <div class="card"><h3>Line 1 &mdash; Card C</h3><p>Compact row packed at top.</p></div>
+        <div class="card"><h3>Line 2 &mdash; Card D</h3><p>Extra vertical space sits cleanly below.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>UST ELEVATE</h3><p>POD 15 &middot; Batch-Nov-2026-15</p></div>
+      <div><h3>Navigation</h3><p><a href="index.html">Home</a> &middot; <a href="trainees.html">Trainees</a></p></div>
+      <div><h3>Milestone</h3><p>Day 29 Flexbox Layouts</p></div>
+    </div>
+  </footer>
+</body>
+</html>

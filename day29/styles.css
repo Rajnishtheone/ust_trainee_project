@@ -258,3 +258,75 @@ nav.navbar .nav-links a[aria-current="page"] {
 }
 
 .btn:hover { text-decoration: none; opacity: 0.92; }
+
+/* ============================================================================
+ * Assignment 2: The Card Row, Wrapping Correctly (Sections 2 & 4)
+ *
+ * Old margin-based spacing pattern (retired — replaced by `gap`):
+ *   .card-row-old .card { margin-right: var(--space-md); }
+ *   .card-row-old .card:last-child { margin-right: 0; }
+ *   Why `gap` is better: `gap` puts space strictly between items on both axes
+ *   without leaving trailing margins on wrapped rows or requiring :last-child hacks.
+ *
+ * Tested widths on assignment2_cards.html (container min(90%,1200px) + 64px pad,
+ * 2px borders, cards flex: 1 1 250px, gap: 16px):
+ *   - 375px  (~271.5px inner): 1 card per row  (250px fits; 2 cards need 516px).
+ *   - 768px  (~625.2px inner): 2 cards per row (516px fits; 3 cards need 782px).
+ *   - 1024px (~855.6px inner): 3 cards per row (782px fits; 4 cards need 1048px).
+ *
+ * Stretch (align-content: flex-start inside min-height: 26rem container):
+ *   Default (`normal`/`stretch`) spreads wrapped rows vertically across the extra
+ *   416px container height; adding `align-content: flex-start` packs all wrapped
+ *   rows snugly at the top instead of leaving big gaps between rows.
+ *
+ * Reflection (Surprise width & flex-basis takeaway):
+ *   At 768px with 5 cards (2 + 2 + 1), the lone fifth card stretched across the
+ *   entire bottom row because `flex: 1 1 250px` combines `flex-grow: 1` with the
+ *   250px basis. That highlighted that `flex-basis` sets the wrapping threshold
+ *   before leftover space is distributed to each line's items.
+ * ============================================================================ */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.card-row .card {
+  flex: 1 1 var(--card-min);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Stretch comparison boxes */
+.card-row-tall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  min-height: 26rem;
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border: var(--border-thin) dashed var(--color-muted);
+  border-radius: var(--radius-md);
+}
+
+.card-row-tall .card {
+  flex: 1 1 var(--card-min);
+}
+
+.card-row-tall.pack-top {
+  align-content: flex-start;
+}
+
+.card-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
