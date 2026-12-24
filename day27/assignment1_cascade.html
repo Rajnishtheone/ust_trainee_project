@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascade Lab — Day 27 Assignment 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_cascade.html" aria-current="page">Cascade</a></li>
+          <li><a href="assignment3_box_model.html">Box Model</a></li>
+          <li><a href="assignment4_reset_overflow.html">Reset &amp; Overflow</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="card">
+      <h2>1. Specificity vs Source Order</h2>
+      <p>
+        Prediction before reload: crimson (<code>#B91C1C</code>) wins both blocks because
+        an ID selector outweighs a class selector, which outweighs an element selector.
+      </p>
+
+      <!-- Original order: element (blue) -> class (green) -> ID (crimson) -->
+      <blockquote id="cascade-winner" class="cascade-sample">
+        Original order (<code>blockquote</code> &rarr; <code>.cascade-sample</code> &rarr; <code>#cascade-winner</code>):
+        rendered crimson (#B91C1C) because ID beats class and element.
+      </blockquote>
+
+      <!-- Reversed order: ID (crimson) -> class (green) -> element (blue) -->
+      <blockquote id="cascade-winner-rev" class="cascade-sample-rev">
+        Reversed order (<code>#cascade-winner-rev</code> &rarr; <code>.cascade-sample-rev</code> &rarr; <code>blockquote</code>):
+        STILL rendered crimson (#B91C1C) — specificity beats source order.
+      </blockquote>
+    </section>
+
+    <section class="card">
+      <h2>2. Same Specificity — Source Order Decides</h2>
+      <p class="tie-blue-first tie-green-second">
+        Order A (<code>.tie-blue-first</code> then <code>.tie-green-second</code>):
+        renders <strong>teal-green (#0F6E56)</strong> because the later rule wins the tie.
+      </p>
+      <p class="tie-green-first tie-blue-second">
+        Order B (<code>.tie-green-first</code> then <code>.tie-blue-second</code>):
+        renders <strong>blue (#1D4ED8)</strong> because the later rule wins the tie.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 27 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>

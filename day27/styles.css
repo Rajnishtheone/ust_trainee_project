@@ -1,0 +1,110 @@
+/* ============================================================================
+ * Day 27 Foundation Stylesheet (styles.css)
+ * Universal box-sizing reset MUST be the first rule in the stylesheet.
+ * ============================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base defaults & inherited typography (Section 6.4) */
+body {
+  font-family: Arial, "Segoe UI", sans-serif;
+  color: #374151;            /* ~10.3:1 on #FFFFFF (passes WCAG AA 4.5:1) */
+  background-color: #FFFFFF;
+  line-height: 1.5;
+  padding-bottom: 2rem;
+}
+
+a {
+  color: #0F6E56;            /* ~6.2:1 on #FFFFFF (passes WCAG AA 4.5:1) */
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  text-align: left;
+}
+
+/* ============================================================================
+ * Assignment 1: Cascade — Specificity vs Source Order
+ * Using <blockquote> so regular <p> paragraphs across the portal stay #374151.
+ *
+ * Prediction BEFORE testing:
+ *   1) Original order (blockquote -> .cascade-sample -> #cascade-winner):
+ *      #cascade-winner (crimson #B91C1C) wins (ID > class > element).
+ *   2) Reversed order (#cascade-winner-rev -> .cascade-sample-rev -> blockquote):
+ *      #cascade-winner-rev (crimson #B91C1C) STILL wins — specificity beats
+ *      source order regardless of where each rule appears in the file.
+ *   3) Same-specificity pair (two classes):
+ *      Later rule in source order wins ties.
+ *
+ * Stretch — Specificity Ranking (Section 1.2: inline / ID / class-attr-pseudo / element-pseudo):
+ *   1. #main-content      -> (0, 1, 0, 0)  [1 ID]          — HIGHEST
+ *   2. nav a:hover        -> (0, 0, 1, 2)  [1 pseudo-class, 2 elements]
+ *   3. .card > h2         -> (0, 0, 1, 1)  [1 class, 1 element; `>` adds 0] — LOWEST
+ *
+ * Reflection (Debugging CSS conflicts):
+ *   Before today, debugging a conflicting rule often meant guessing or reaching
+ *   for `!important`. Now I follow the three-factor cascade checklist in order:
+ *   (1) origin/inline styles, (2) specificity category count, and (3) source
+ *   order for ties—fixing the selector itself instead of forcing `!important`.
+ * ============================================================================ */
+
+/* 1) Original order: element -> class -> ID */
+blockquote {
+  color: #1D4ED8;            /* Element selector: (0, 0, 0, 1) — blue */
+  padding: 12px 16px;
+  border-left: 4px solid #D1D5DB;
+  background-color: #F9FAFB;
+  margin: 12px 0;
+}
+
+.cascade-sample {
+  color: #0F6E56;            /* Class selector:   (0, 0, 1, 0) — teal-green */
+}
+
+#cascade-winner {
+  color: #B91C1C;            /* ID selector:      (0, 1, 0, 0) — crimson WINS */
+}
+
+/* 2) Reversed order: ID FIRST -> class -> element (ID STILL wins) */
+#cascade-winner-rev {
+  color: #B91C1C;            /* ID selector:      (0, 1, 0, 0) — STILL WINS */
+}
+
+.cascade-sample-rev {
+  color: #0F6E56;            /* Class selector:   (0, 0, 1, 0) */
+}
+
+/* (The bare `blockquote` element rule above already sits last relative to none,
+ *  and adding a duplicate element rule below explicitly places it AFTER the ID.) */
+blockquote {
+  color: #1D4ED8;            /* Element selector: (0, 0, 0, 1) — still loses to ID */
+}
+
+/* 3) Same-specificity ties (two classes): source order decides */
+.tie-blue-first {
+  color: #1D4ED8;
+}
+.tie-green-second {
+  color: #0F6E56;            /* WINS because it appears later */
+}
+
+.tie-green-first {
+  color: #0F6E56;
+}
+.tie-blue-second {
+  color: #1D4ED8;            /* WINS because it appears later */
+}
