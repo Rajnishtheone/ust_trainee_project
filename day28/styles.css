@@ -1,56 +1,195 @@
-/* Universal reset (kept first, continuing Day 27) */
+/* ============================================================================
+ * Day 28 Complete Stylesheet — Stage 2 (Design-Token System)
+ * Universal box-sizing reset remains FIRST (continuing Day 27).
+ * Every colour and spacing value below references a :root custom property.
+ * ============================================================================ */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Base root font size: 1rem = 16px everywhere */
 :root {
+  /* Root font base (1rem = 16px) */
   font-size: 16px;
-}
 
-body {
-  font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: #374151;
-  background-color: #FFFFFF;
+  /* Colour Palette Tokens (Assignment 2) */
+  --color-navy: #1B3A6B;       /* Primary brand */
+  --color-teal: #0F6E56;       /* Links & accents */
+  --color-text: #374151;       /* Body copy (~10.3:1 on white) */
+  --color-muted: #6B7280;      /* Secondary copy (~4.8:1 on white) */
+  --color-border: #D1D5DB;     /* Hairline borders & dividers */
+  --color-bg: #FFFFFF;         /* Page & card surface */
+  --color-bg-alt: #F3F4F6;     /* Zebra rows & subtle panels */
+  --color-danger: #B91C1C;     /* Errors & required indicators */
+  --color-header-tint: #EBF4FF;/* Table headers */
+  --color-white: #FFFFFF;
+
+  /* Spacing Scale Tokens (xs - xl, rem default) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Typography & Shape Tokens */
+  --font-body: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --border-thin: 1px;          /* 1px hairline border should not scale with rem */
+  --border-focus: 2px;         /* Crisp 2px focus ring */
 }
 
 /* ============================================================================
- * Assignment 1: Units (em vs rem), min(), clamp(), and calc()
+ * Assignment 2: Single-Point-of-Change Test & Reflection
  *
- * 1) Nested em bug (each nested level sets font-size: 1.5em):
- *    Root = 16px
- *    - .em-level-1 (1.5em) -> 16 x 1.5 = 24px
- *    - .em-level-2 (1.5em) -> 24 x 1.5 = 36px
- *    - .em-level-3 (1.5em) -> 36 x 1.5 = 54px (unexpectedly huge!)
- *    (Equivalent master-class example starting from 20px: 20 -> 30 -> 45px.)
+ * Before/After change of --color-navy:
+ *   - Before (--color-navy: #1B3A6B): header, nav bar, h2 headings, primary
+ *     buttons, table headers, and borders all display UST navy blue.
+ *   - After  (--color-navy: #4C1D95): changing that ONE line updates the header,
+ *     nav, h2 headings, primary buttons, and active borders across all 10 pages
+ *     simultaneously—zero scattered edits needed.
  *
- * 2) Fixed with rem (always relative to :root 16px):
- *    - .rem-level-1 (1.5rem) -> 24px
- *    - .rem-level-2 (1.5rem) -> 24px
- *    - .rem-level-3 (1.5rem) -> 24px (predictable at any depth)
+ * Stretch (--color-accent intentionally NOT defined in :root):
+ *   `.fallback-chip` uses `var(--color-accent, #6B7280)` so the fallback
+ *   #6B7280 renders cleanly as proof of the safety-net argument.
  *
- * 3) Observed clamp(1.5rem, 4vw, 3rem) & min(90%, 1200px) at three widths:
- *    - Mobile (375px):   4vw = 15px -> clamped to min 1.5rem (24px); container = 337.5px
- *    - Tablet (900px):   4vw = 36px -> fluid middle 2.25rem (36px); container = 810px
- *    - Desktop (1440px): 4vw = 57.6px -> clamped to max 3rem (48px); container = 1200px cap
- *
- * Reflection (Why rem is this programme's default over em):
- *    In my measured test, three identical 1.5em rules compounded from 16px to
- *    24px, 36px, and 54px because each child multiplied its parent's computed
- *    size. Switching to 1.5rem anchored every level to the single 16px root,
- *    keeping all three reliably at 24px regardless of nesting depth.
+ * Reflection (Repeated literals before vs after):
+ *   In Day 27's stylesheet, `#1B3A6B` appeared ~14 times, `#FFFFFF` ~10+ times,
+ *   and `#0F6E56` / `#D1D5DB` / `16px` / `12px` repeated across dozens of rules.
+ *   Rebranding before today required careful find-and-replace across the whole
+ *   file; today it takes editing one line inside `:root`.
  * ============================================================================ */
 
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  padding-bottom: var(--space-lg);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em; /* em justified: inline code scales relative to surrounding text */
+  background-color: var(--color-bg-alt);
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-sm);
+}
+
+a {
+  color: var(--color-teal);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Skip link & visible focus ring (Day 26-27 accessibility preserved) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.skip-link:focus-visible {
+  left: var(--space-sm);
+  top: var(--space-sm);
+}
+
+:focus-visible {
+  outline: var(--border-focus) solid var(--color-teal);
+  outline-offset: var(--border-focus);
+}
+
+/* Layout container using min() from Assignment 1 */
 .page-container {
   width: min(90%, 1200px);
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--space-md);
 }
 
+.site-header {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.site-header h1 {
+  color: var(--color-white);
+  margin-bottom: var(--space-sm);
+}
+
+nav {
+  background-color: var(--color-navy);
+  padding-bottom: var(--space-sm);
+}
+
+nav > ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+nav a {
+  display: inline-block;
+  color: var(--color-white);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+}
+
+#main-content {
+  scroll-margin-top: var(--space-md);
+}
+
+.card {
+  background-color: var(--color-bg);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.card > h2 {
+  color: var(--color-navy);
+  margin-bottom: var(--space-sm);
+}
+
+.card p {
+  margin-bottom: var(--space-sm);
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  color: var(--color-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* Assignment 1 units demos rewritten with tokens */
 .clamp-demo-heading {
   font-size: clamp(1.5rem, 4vw, 3rem);
   line-height: 1.2;
@@ -60,21 +199,20 @@ body {
 .em-level-2,
 .em-level-3 {
   font-size: 1.5em; /* Deliberate nested-em bug demonstration */
-  padding: 0.5rem;
-  margin-top: 0.5rem;
-  border: 1px solid #B91C1C; /* 1px hairline border (px justified) */
+  padding: var(--space-sm);
+  margin-top: var(--space-sm);
+  border: var(--border-thin) solid var(--color-danger);
 }
 
 .rem-level-1,
 .rem-level-2,
 .rem-level-3 {
-  font-size: 1.5rem; /* Fixed: always 24px relative to :root */
-  padding: 0.5rem;
-  margin-top: 0.5rem;
-  border: 1px solid #0F6E56; /* 1px hairline border (px justified) */
+  font-size: 1.5rem;
+  padding: var(--space-sm);
+  margin-top: var(--space-sm);
+  border: var(--border-thin) solid var(--color-teal);
 }
 
-/* Stretch: Two-column layout via calc() without Flexbox or Grid */
 .calc-two-col::after {
   content: "";
   display: table;
@@ -83,17 +221,242 @@ body {
 
 .calc-sidebar {
   float: left;
-  width: 250px; /* Fixed px sidebar required by Assignment 1 Stretch */
-  padding: 1rem;
-  background-color: #F3F4F6;
-  border: 1px solid #D1D5DB;
+  width: 250px; /* Fixed px width required by Assignment 1 Stretch */
+  padding: var(--space-md);
+  background-color: var(--color-bg-alt);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 .calc-main {
   float: left;
-  width: calc(100% - 250px - 2rem); /* Remaining width minus 2rem gap */
-  margin-left: 2rem;
-  padding: 1rem;
-  background-color: #FFFFFF;
-  border: 1px solid #D1D5DB;
+  width: calc(100% - 250px - var(--space-lg));
+  margin-left: var(--space-lg);
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Assignment 2 Stretch: undefined --color-accent triggers fallback #6B7280 */
+.fallback-chip {
+  display: inline-block;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-focus) dashed var(--color-accent, #6B7280);
+  color: var(--color-accent, #6B7280);
+  background-color: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.token-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.token-swatch {
+  width: 170px; /* Fixed card tile width (px justified for uniform swatch tiles) */
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.swatch-box {
+  height: 52px; /* Uniform swatch height */
+}
+
+.swatch-label {
+  padding: var(--space-sm);
+  background-color: var(--color-bg);
+}
+
+.sw-navy   { background-color: var(--color-navy); }
+.sw-teal   { background-color: var(--color-teal); }
+.sw-text   { background-color: var(--color-text); }
+.sw-muted  { background-color: var(--color-muted); }
+.sw-border { background-color: var(--color-border); }
+.sw-bg-alt { background-color: var(--color-bg-alt); }
+.sw-danger { background-color: var(--color-danger); }
+
+.space-bar {
+  background-color: var(--color-teal);
+  color: var(--color-white);
+  padding: var(--space-xs) var(--space-sm);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.sp-xs { width: var(--space-xs); min-width: 120px; }
+.sp-sm { width: var(--space-sm); min-width: 160px; }
+.sp-md { width: var(--space-md); min-width: 220px; }
+.sp-lg { width: var(--space-lg); min-width: 300px; }
+.sp-xl { width: var(--space-xl); min-width: 400px; }
+
+/* Tables */
+.gradebook-wrapper {
+  overflow-x: auto;
+  margin-top: var(--space-md);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: var(--space-sm);
+}
+
+th, td {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thin) solid var(--color-border);
+  text-align: left;
+}
+
+thead th {
+  background-color: var(--color-header-tint);
+  color: var(--color-navy);
+}
+
+tbody tr:nth-child(even) td,
+tbody tr:nth-child(even) th {
+  background-color: var(--color-bg-alt);
+}
+
+tfoot td {
+  background-color: var(--color-bg-alt);
+  font-weight: 700;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell a {
+  margin-right: var(--space-sm);
+  font-weight: 600;
+}
+
+/* Metadata list */
+dl.meta-list {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+dl.meta-list dt {
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+/* Forms */
+fieldset {
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+legend {
+  font-weight: 700;
+  color: var(--color-navy);
+  padding: 0 var(--space-xs);
+}
+
+.field {
+  margin-bottom: var(--space-md);
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field input[type="date"],
+.field select {
+  width: 100%;
+  max-width: 420px; /* Keeps form fields comfortably readable */
+  padding: var(--space-sm);
+  border: var(--border-thin) solid var(--color-muted);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+input[required],
+select[required] {
+  border-left: 3px solid var(--color-navy); /* 3px accent stripe */
+}
+
+.field label:has(+ input[required])::before,
+.field label:has(+ select[required])::before {
+  content: "* ";
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.hint {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  margin-top: var(--space-xs);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5em 1.1em; /* em justified: button padding scales smoothly with button text */
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: var(--border-thin) solid var(--color-navy);
+}
+
+.btn-primary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background-color: var(--color-bg);
+  color: var(--color-navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-bg-alt);
+  text-decoration: none;
+}
+
+.site-footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-md);
+  border-top: var(--border-thin) solid var(--color-border);
+  font-size: 0.875rem;
+  color: var(--color-muted);
 }

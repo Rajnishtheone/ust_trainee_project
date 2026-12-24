@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Tokens — Day 28 Assignment 2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="page-container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_units.html">Units</a></li>
+          <li><a href="assignment2_tokens.html" aria-current="page">Tokens</a></li>
+          <li><a href="assignment3_typography.html">Typography</a></li>
+          <li><a href="assignment4_colour.html">Colour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="card">
+      <h2>1. Colour Palette Tokens (<code>:root</code>)</h2>
+      <p class="lead">Changing <code>--color-navy</code> in one line updates header, headings, buttons, and table headers across every linked page.</p>
+      <div class="token-grid">
+        <div class="token-swatch"><div class="swatch-box sw-navy"></div><div class="swatch-label"><code>--color-navy</code><br>#1B3A6B</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-teal"></div><div class="swatch-label"><code>--color-teal</code><br>#0F6E56</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-text"></div><div class="swatch-label"><code>--color-text</code><br>#374151</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-muted"></div><div class="swatch-label"><code>--color-muted</code><br>#6B7280</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-border"></div><div class="swatch-label"><code>--color-border</code><br>#D1D5DB</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-bg-alt"></div><div class="swatch-label"><code>--color-bg-alt</code><br>#F3F4F6</div></div>
+        <div class="token-swatch"><div class="swatch-box sw-danger"></div><div class="swatch-label"><code>--color-danger</code><br>#B91C1C</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Spacing Scale Tokens (<code>xs</code> &ndash; <code>xl</code>)</h2>
+      <div class="space-bar sp-xs"><code>--space-xs</code> (0.25rem)</div>
+      <div class="space-bar sp-sm"><code>--space-sm</code> (0.5rem)</div>
+      <div class="space-bar sp-md"><code>--space-md</code> (1rem)</div>
+      <div class="space-bar sp-lg"><code>--space-lg</code> (2rem)</div>
+      <div class="space-bar sp-xl"><code>--space-xl</code> (4rem)</div>
+    </section>
+
+    <section class="card">
+      <h2>3. Stretch: Undefined Custom Property Fallback</h2>
+      <p><code>--color-accent</code> is intentionally undefined in <code>:root</code>, so <code>var(--color-accent, #6B7280)</code> renders the fallback muted grey.</p>
+      <span class="fallback-chip">Fallback rendered (#6B7280)</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 28 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
