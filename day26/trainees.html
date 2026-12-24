@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainees — UST ELEVATE Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>UST ELEVATE Trainee Portal</h1>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="trainees.html" aria-current="page">Trainees</a>
+      <a href="batches.html">Batches</a>
+      <a href="trainee-create.html">Add Trainee</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">All Trainees</h2>
+      <p class="lead">
+        Select <strong>View</strong> to inspect a full profile, <strong>Edit</strong> to open the pre-filled form,
+        or use the delete button (labelled via <code>aria-label</code> for screen readers).
+      </p>
+      <p><a href="trainee-create.html" class="btn btn-primary">+ Add New Trainee</a></p>
+
+      <table>
+        <caption>Sprint 1 &amp; Sprint 2 — Trainee Gradebook</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Batch</th>
+            <th scope="col">Score</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Alice Johnson</th>
+            <td>Sprint1-Batch</td>
+            <td>92</td>
+            <td class="actions-cell">
+              <a href="trainee-detail.html?id=1" aria-label="View details for Alice Johnson">View</a>
+              <a href="trainee-edit.html?id=1" aria-label="Edit Alice Johnson">Edit</a>
+              <button type="button" class="icon-btn" aria-label="Delete Alice Johnson">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Bob Verma</th>
+            <td>Sprint1-Batch</td>
+            <td>68</td>
+            <td class="actions-cell">
+              <a href="trainee-detail.html?id=2" aria-label="View details for Bob Verma">View</a>
+              <a href="trainee-edit.html?id=2" aria-label="Edit Bob Verma">Edit</a>
+              <button type="button" class="icon-btn" aria-label="Delete Bob Verma">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Charlie Nair</th>
+            <td>Sprint2-Batch</td>
+            <td>78</td>
+            <td class="actions-cell">
+              <a href="trainee-detail.html?id=3" aria-label="View details for Charlie Nair">View</a>
+              <a href="trainee-edit.html?id=3" aria-label="Edit Charlie Nair">Edit</a>
+              <button type="button" class="icon-btn" aria-label="Delete Charlie Nair">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Priya Menon</th>
+            <td>Sprint2-Batch</td>
+            <td>86</td>
+            <td class="actions-cell">
+              <a href="trainee-detail.html?id=4" aria-label="View details for Priya Menon">View</a>
+              <a href="trainee-edit.html?id=4" aria-label="Edit Priya Menon">Edit</a>
+              <button type="button" class="icon-btn" aria-label="Delete Priya Menon">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Rohan Das</th>
+            <td>Sprint2-Batch</td>
+            <td>76</td>
+            <td class="actions-cell">
+              <a href="trainee-detail.html?id=5" aria-label="View details for Rohan Das">View</a>
+              <a href="trainee-edit.html?id=5" aria-label="Edit Rohan Das">Edit</a>
+              <button type="button" class="icon-btn" aria-label="Delete Rohan Das">
+                <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">Average Score (5 trainees)</td>
+            <td colspan="2">80.0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 UST ELEVATE · Pre-Onboarding Python Full-Stack Program (POD 15)</p>
+  </footer>
+</body>
+</html>

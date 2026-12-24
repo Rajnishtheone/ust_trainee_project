@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alice Johnson — Trainee Detail</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>UST ELEVATE Trainee Portal</h1>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="batches.html">Batches</a>
+      <a href="trainee-create.html">Add Trainee</a>
+    </nav>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="trainees.html">Trainees</a> / <span aria-current="page">Alice Johnson</span>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <article aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Alice Johnson</h2>
+      <p class="lead">
+        Static sample record for <code>?id=1</code> (dynamic fetching arrives with JavaScript / Sprint 4 Jinja2).
+      </p>
+
+      <dl>
+        <dt>Trainee ID</dt>
+        <dd>1</dd>
+        <dt>Email</dt>
+        <dd><a href="mailto:alice@example.com">alice@example.com</a></dd>
+        <dt>Batch</dt>
+        <dd>Sprint1-Batch</dd>
+        <dt>Score</dt>
+        <dd>92 / 100</dd>
+        <dt>Joined</dt>
+        <dd><time datetime="2026-11-01">1 Nov 2026</time></dd>
+        <dt>Location</dt>
+        <dd>Thiruvananthapuram</dd>
+        <dt>Status</dt>
+        <dd>Active</dd>
+        <dt>Tags</dt>
+        <dd>Mentor assigned</dd>
+      </dl>
+
+      <div class="button-row">
+        <a href="trainee-edit.html?id=1" class="btn btn-primary">Edit this trainee</a>
+        <a href="trainees.html" class="btn btn-secondary">Back to list</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 UST ELEVATE · Pre-Onboarding Python Full-Stack Program (POD 15)</p>
+  </footer>
+</body>
+</html>
