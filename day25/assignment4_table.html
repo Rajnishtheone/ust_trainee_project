@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Gradebook Table — Trainee Portal</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a202c; }
+    nav a { margin-right: 1rem; color: #2b6cb0; text-decoration: none; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    caption { caption-side: top; text-align: left; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem; color: #1a365d; }
+    th, td { border: 1px solid #cbd5e0; padding: 0.65rem 0.9rem; text-align: left; }
+    thead th { background-color: #ebf4ff; color: #1a365d; }
+    tbody th { background-color: #f7fafc; font-weight: 600; }
+    tfoot td { background-color: #edf2f7; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Trainee Gradebook</h1>
+    <nav aria-label="Primary navigation">
+      <a href="assignment1_links.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="about.html">About</a>
+      <a href="assignment2_images.html">Images</a>
+      <a href="assignment3_media.html">Media</a>
+      <a href="assignment4_table.html">Gradebook</a>
+    </nav>
+  </header>
+
+  <main>
+    <!--
+      Layout-table anti-pattern note (Section 6.3):
+      It can be tempting to lay out the top navigation links inside a 1-row HTML <table> so they
+      sit side by side. Doing that would be wrong because navigation links are not tabular data:
+      screen readers would announce "table, 1 row, 6 columns" for site chrome. Visual alignment
+      belongs in CSS Flexbox or Grid, leaving <table> strictly for row/column datasets like below.
+    -->
+    <table>
+      <caption>Sprint 1 &amp; Sprint 2 — Trainee Assessment Scores</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Batch</th>
+          <th scope="col">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!--
+          Stretch (scope="row" on trainee names):
+          Marking each trainee name as <th scope="row"> ties every cell in that row to the
+          trainee's name. When navigating to "92", a screen reader announces both headers
+          (for example, "Alice, Score, 92") instead of reading an isolated number.
+        -->
+        <tr>
+          <th scope="row">Alice</th>
+          <td>Sprint 1</td>
+          <td>92</td>
+        </tr>
+        <tr>
+          <th scope="row">Bob</th>
+          <td>Sprint 1</td>
+          <td>68</td>
+        </tr>
+        <tr>
+          <th scope="row">Charlie</th>
+          <td>Sprint 2</td>
+          <td>78</td>
+        </tr>
+        <tr>
+          <th scope="row">Priya</th>
+          <td>Sprint 2</td>
+          <td>86</td>
+        </tr>
+        <tr>
+          <th scope="row">Rohan</th>
+          <td>Sprint 2</td>
+          <td>76</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2">Average Score (5 trainees)</td>
+          <td>80.0</td>
+        </tr>
+      </tfoot>
+    </table>
+  </main>
+
+  <!--
+    Reflection (Accessibility tree expectations & th vs td):
+    In Chrome/Edge DevTools Accessibility panel, the table exposes its caption as its accessible
+    name, column headers ("Name", "Batch", "Score") as columnheader nodes, trainee names as
+    rowheader nodes, and scores as cell nodes linked to both headers. If <td> had been used
+    instead of <th> in the header row, visual CSS could mimic bold text, yet assistive tools
+    would lose header semantics and fail to announce which column each score belongs to.
+  -->
+</body>
+</html>
