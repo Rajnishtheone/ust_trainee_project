@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — UST ELEVATE Flexbox Portal (Day 29)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Pattern 1: Flexbox Navbar (logo left, links right, vertically centred) -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="brand">UST ELEVATE Portal</a>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="assignment2_cards.html">Card Row</a></li>
+        <li><a href="assignment3_sidebar.html">Sidebar</a></li>
+        <li><a href="trainees.html">Trainees</a></li>
+        <li><a href="empty-state.html">Empty State</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Pattern 2: Centred Hero (column + justify-content + align-items center) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="status-label">Sprint 3 &middot; Day 29</span>
+      <h1 id="hero-title">Flexbox-Powered Trainee Portal</h1>
+      <p>
+        Combining navbar alignment, a centred hero, fixed sidebar plus flexible main content,
+        wrapping cards, and a three-column footer—using Day 28 tokens throughout.
+      </p>
+      <div class="button-row">
+        <a href="trainees.html" class="btn btn-secondary">View Gradebook</a>
+        <a href="assignment2_cards.html" class="btn btn-secondary">Explore Cards</a>
+      </div>
+    </section>
+
+    <div class="page-container">
+      <!-- Pattern 3: Sidebar + Main Content (wraps safely at 375px) -->
+      <div class="layout layout-home">
+        <aside class="sidebar" aria-label="Cohort quick links">
+          <div class="badge-row">
+            <div class="center-badge" aria-hidden="true">P15</div>
+            <div>
+              <h3>POD 15</h3>
+              <p class="lead">Batch-Nov-2026-15</p>
+            </div>
+          </div>
+          <ul class="sidebar-menu">
+            <li><a href="trainees.html">Gradebook Table</a></li>
+            <li><a href="assignment2_cards.html">Card Row Demo</a></li>
+            <li><a href="assignment3_sidebar.html">Sidebar &amp; Order Demo</a></li>
+            <li><a href="empty-state.html">Empty State (100vh)</a></li>
+          </ul>
+        </aside>
+
+        <!-- Pattern 4: Wrapping Card Row inside Main Content -->
+        <section class="main-content" aria-labelledby="cards-heading">
+          <h2 id="cards-heading">Active Trainees Overview</h2>
+          <p class="lead">Resize between 375px and 1024px to verify smooth wrapping and zero overflow.</p>
+          <div class="card-row">
+            <article class="card">
+              <div class="card-meta-row"><h3>Alice Johnson</h3><span class="status-label">Sprint 1</span></div>
+              <p>Score: <strong>92</strong></p>
+              <p>Flask REST API &amp; ORM verified.</p>
+            </article>
+            <article class="card">
+              <div class="card-meta-row"><h3>Bob Verma</h3><span class="status-label">Sprint 1</span></div>
+              <p>Score: <strong>68</strong></p>
+              <p>Practising SQL joins &amp; subqueries.</p>
+            </article>
+            <article class="card">
+              <div class="card-meta-row"><h3>Charlie Nair</h3><span class="status-label">Sprint 2</span></div>
+              <p>Score: <strong>78</strong></p>
+              <p>Full pytest lifecycle passing.</p>
+            </article>
+            <article class="card">
+              <div class="card-meta-row"><h3>Priya Menon</h3><span class="status-label">Sprint 2</span></div>
+              <p>Score: <strong>86</strong></p>
+              <p>WCAG AA contrast pass complete.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Stretch Pattern 5: Three-column footer using justify-content: space-evenly -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h3>UST ELEVATE</h3>
+        <p>Pre-Onboarding Python Full-Stack</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p>
+          <a href="index.html">Home</a> &middot;
+          <a href="trainees.html">Trainees</a> &middot;
+          <a href="assignment3_sidebar.html">Sidebar</a>
+        </p>
+      </div>
+      <div>
+        <h3>Design System</h3>
+        <p>Day 28 Tokens &middot; Day 29 Flexbox</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -409,3 +409,145 @@ nav.navbar .nav-links a[aria-current="page"] {
   flex: 0 0 auto;
   width: 100%;
 }
+
+/* ============================================================================
+ * Assignment 4: Full Page, Flexbox-Powered (Section 6)
+ *
+ * All 4 core patterns combined on index.html + 5th pattern (3-col footer):
+ *   1. Navbar        (`display: flex; justify-content: space-between; align-items: center`)
+ *   2. Centred hero  (`flex-direction: column; justify-content: center; align-items: center`)
+ *   3. Sidebar+main  (`flex: 0 0 var(--sidebar-width)` + `flex: 1 1 var(--main-min)`)
+ *   4. Wrapping grid (`flex-wrap: wrap; gap: var(--space-md)` + `flex: 1 1 var(--card-min)`)
+ *   5. Stretch footer (`display: flex; flex-wrap: wrap; justify-content: space-evenly`)
+ *      Choice: `space-evenly` puts equal spacing between all three columns and
+ *      the outer edges; `flex-wrap: wrap` lets columns stack cleanly on narrow phones.
+ *
+ * 375px & 1024px test notes (issue found & fixed today):
+ *   - At 375px, the strict non-wrapping `.layout` from Assignment 3 pushed
+ *     `.sidebar` (250px) + `gap` (32px) + `.main-content` off the right edge.
+ *     FIX: `.layout-home` enables `flex-wrap: wrap`, gives `.sidebar`
+ *     `max-width: 100%`, and gives `.main-content` `flex: 1 1 var(--main-min)`
+ *     so they sit side by side at 1024px and wrap vertically at 375px with
+ *     no horizontal overflow (no media query needed yet).
+ *   - Navbar links also wrap cleanly via `flex-wrap: wrap` at 375px.
+ *
+ * Reflection (Why Flexbox beat default block layout for each of the 4 patterns):
+ *   1. Navbar: places brand and nav links at opposite ends with vertical centring.
+ *   2. Hero: centres heading, copy, and buttons on both axes in three lines.
+ *   3. Sidebar + main: keeps the sidebar fixed while main absorbs viewport resizing.
+ *   4. Card row: arranges cards horizontally and wraps automatically across widths.
+ * ============================================================================ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 60vh;
+  text-align: center;
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-navy);
+  background-image: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+  color: var(--color-white);
+}
+
+.hero h1 {
+  color: var(--color-white);
+  font-size: clamp(1.75rem, 4vw + 1rem, 3rem);
+}
+
+.hero p {
+  max-width: 60ch;
+  color: var(--color-white);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+/* Home page wrapping variant fixing 375px horizontal overflow */
+.layout-home {
+  flex-wrap: wrap;
+  margin: var(--space-lg) 0;
+}
+
+.layout-home .sidebar {
+  max-width: 100%;
+}
+
+.layout-home .main-content {
+  flex: 1 1 var(--main-min);
+}
+
+/* Gradebook table styling for trainees.html */
+.gradebook-wrapper {
+  overflow-x: auto;
+  margin-top: var(--space-md);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: var(--space-sm);
+}
+
+th, td {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thin) solid var(--color-border);
+  text-align: left;
+}
+
+thead th {
+  background-color: var(--color-header-tint);
+  color: var(--color-navy);
+}
+
+tbody tr:nth-child(even) td,
+tbody tr:nth-child(even) th {
+  background-color: var(--color-bg-alt);
+}
+
+tfoot td {
+  background-color: var(--color-bg-alt);
+  font-weight: 700;
+}
+
+/* Stretch: 5th Flexbox pattern — 3-column evenly spaced footer */
+.site-footer {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+  border-top: var(--border-thin) solid var(--color-border);
+  background-color: var(--color-bg-alt);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.footer-cols {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+
+.footer-cols > div {
+  flex: 1 1 var(--card-min);
+  text-align: center;
+}
+
+.footer-cols h3 {
+  font-size: 1rem;
+  margin-bottom: var(--space-xs);
+}

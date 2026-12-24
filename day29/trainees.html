@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainees — UST ELEVATE Flexbox Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="brand">UST ELEVATE Portal</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="assignment2_cards.html">Card Row</a></li>
+        <li><a href="assignment3_sidebar.html">Sidebar</a></li>
+        <li><a href="trainees.html" aria-current="page">Trainees</a></li>
+        <li><a href="empty-state.html">Empty State</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="section-block">
+      <div class="card-meta-row">
+        <h2>Trainee Gradebook</h2>
+        <span class="status-label">5 Active</span>
+      </div>
+      <div class="gradebook-wrapper">
+        <table>
+          <caption>Sprint 1 &amp; Sprint 2 &mdash; Trainee Assessment Scores</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Alice Johnson</th><td>Sprint 1</td><td>92</td></tr>
+            <tr><th scope="row">Bob Verma</th><td>Sprint 1</td><td>68</td></tr>
+            <tr><th scope="row">Charlie Nair</th><td>Sprint 2</td><td>78</td></tr>
+            <tr><th scope="row">Priya Menon</th><td>Sprint 2</td><td>86</td></tr>
+            <tr><th scope="row">Rohan Das</th><td>Sprint 2</td><td>76</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Average Score (5 trainees)</td><td>80.0</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>UST ELEVATE</h3><p>POD 15 &middot; Batch-Nov-2026-15</p></div>
+      <div><h3>Navigation</h3><p><a href="index.html">Home</a> &middot; <a href="assignment2_cards.html">Cards</a></p></div>
+      <div><h3>Milestone</h3><p>Day 29 Flexbox Layouts</p></div>
+    </div>
+  </footer>
+</body>
+</html>
