@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Trainee — UST ELEVATE Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>UST ELEVATE Trainee Portal</h1>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="batches.html">Batches</a>
+      <a href="trainee-create.html">Add Trainee</a>
+    </nav>
+    <nav aria-label="Breadcrumb" class="breadcrumb">
+      <a href="trainees.html">Trainees</a> / <a href="trainee-detail.html?id=1">Alice Johnson</a> / <span aria-current="page">Edit</span>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h2>Edit Trainee: Alice Johnson</h2>
+    <p class="lead">Pre-filled with current record data, previewing how Sprint 4 Jinja2 templates render live records.</p>
+
+    <!--
+      Sprint 4 Jinja2 Conversion Map (one attribute per field type):
+      - hidden trainee_id : value="1"                    -> value="{{ trainee.id }}"
+      - text (name)       : value="Alice Johnson"        -> value="{{ trainee.name }}"
+      - email (email)     : value="alice@example.com"    -> value="{{ trainee.email }}"
+      - number (score)    : value="92"                   -> value="{{ trainee.score }}"
+      - date (joined)     : value="2026-11-01"           -> value="{{ trainee.joined }}"
+      - text (city)       : value="Thiruvananthapuram"   -> value="{{ trainee.city }}"
+      - select (batch_id) : <option value="1" selected>  -> {% if trainee.batch_id == 1 %}selected{% endif %}
+      - radio (status)    : checked on matching value    -> {% if trainee.status == 'active' %}checked{% endif %}
+      - checkbox (tags)   : checked if value in tags     -> {% if 'mentor-assigned' in trainee.tags %}checked{% endif %}
+    -->
+    <form action="/api/v1/trainees/1" method="POST">
+      <!--
+        Stretch (hidden trainee_id field):
+        Carries the record identifier directly inside the submitted form body alongside the
+        updated fields so form handlers can inspect it consistently even if the form posts to
+        a shared update endpoint rather than relying solely on a URL segment.
+        (The backend should still verify authorization and consistency against server state.)
+      -->
+      <input type="hidden" id="trainee_id" name="trainee_id" value="1">
+
+      <fieldset>
+        <legend>Trainee Details</legend>
+
+        <div class="field">
+          <label for="name">Full Name (required)</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="Alice Johnson"
+            required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address (required)</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="alice@example.com"
+            required
+            autocomplete="email">
+        </div>
+
+        <div class="field">
+          <label for="score">Assessment Score (0–100, required)</label>
+          <input
+            type="number"
+            id="score"
+            name="score"
+            value="92"
+            required
+            min="0"
+            max="100"
+            step="1"
+            aria-describedby="score-hint">
+          <p id="score-hint" class="hint">Enter a whole number between 0 and 100.</p>
+        </div>
+
+        <div class="field">
+          <label for="joined">Joined Date (required)</label>
+          <input type="date" id="joined" name="joined" value="2026-11-01" required>
+        </div>
+
+        <div class="field">
+          <label for="batch">Batch (required)</label>
+          <select id="batch" name="batch_id" required>
+            <option value="">-- Select a batch --</option>
+            <optgroup label="Sprint 1">
+              <option value="1" selected>Sprint1-Batch</option>
+            </optgroup>
+            <optgroup label="Sprint 2">
+              <option value="2">Sprint2-Batch</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="city">Location (optional)</label>
+          <input type="text" id="city" name="city" list="cities" value="Thiruvananthapuram">
+          <datalist id="cities">
+            <option value="Noida">
+            <option value="Thiruvananthapuram">
+            <option value="Bengaluru">
+            <option value="Chennai">
+            <option value="Kochi">
+          </datalist>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Enrollment Status</legend>
+        <div class="inline-options">
+          <label><input type="radio" name="status" value="active" checked> Active</label>
+          <label><input type="radio" name="status" value="paused"> Paused</label>
+          <label><input type="radio" name="status" value="completed"> Completed</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tags (optional)</legend>
+        <div class="inline-options">
+          <label><input type="checkbox" name="tags" value="remote"> Remote</label>
+          <label><input type="checkbox" name="tags" value="mentor-assigned" checked> Mentor assigned</label>
+          <label><input type="checkbox" name="tags" value="pod-lead"> POD lead</label>
+        </div>
+      </fieldset>
+
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <button type="reset" class="btn btn-secondary">Reset to Saved Values</button>
+        <button type="button" class="btn btn-secondary">Cancel</button>
+        <a href="trainee-detail.html?id=1" class="btn btn-secondary">Back to Profile</a>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 UST ELEVATE · Pre-Onboarding Python Full-Stack Program (POD 15)</p>
+  </footer>
+
+  <!--
+    Reflection (Every difference between trainee-create.html and trainee-edit.html):
+    1) <title>, <h2>, and breadcrumb: identify this page as editing Alice Johnson (id=1).
+    2) Navigation state: "Add Trainee" drops aria-current="page"; breadcrumb marks "Edit".
+    3) Form action URL: /api/v1/trainees/1 targets the existing record instead of /api/v1/trainees.
+    4) Hidden trainee_id input: carries id=1 in the form payload.
+    5) Pre-filled state: value="..." on inputs, selected on Sprint1-Batch, checked on status/tags.
+    6) autofocus removed: avoids jumping past pre-filled context on load.
+    7) Button copy: "Save Changes" / "Reset to Saved Values" plus a "Back to Profile" link.
+  -->
+</body>
+</html>
