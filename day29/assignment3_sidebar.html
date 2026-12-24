@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar + Main Layout — Day 29 Assignment 3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="index.html" class="brand">UST ELEVATE Portal</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="assignment2_cards.html">Card Row</a></li>
+        <li><a href="assignment3_sidebar.html" aria-current="page">Sidebar</a></li>
+        <li><a href="trainees.html">Trainees</a></li>
+        <li><a href="empty-state.html">Empty State</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="section-block">
+      <h2>1. Fixed Sidebar (<code>250px</code>) + Flexible Main (<code>flex: 1</code>)</h2>
+      <p class="lead">Resize the browser slowly—only Main Content stretches or shrinks.</p>
+      <div class="layout">
+        <aside class="sidebar" aria-label="Filters">
+          <h3>Cohort Sidebar</h3>
+          <ul class="sidebar-menu">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="trainees.html">All Trainees</a></li>
+            <li><a href="assignment2_cards.html">Card View</a></li>
+            <li><a href="empty-state.html">Empty State</a></li>
+          </ul>
+        </aside>
+        <div class="main-content card">
+          <h3>Main Content Area</h3>
+          <p>
+            Sized with <code>flex: 1</code> beside a locked <code>flex: 0 0 250px</code> sidebar,
+            separated natively by <code>gap: var(--space-lg)</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>2. Visual Reorder Using <code>order</code> (HTML Order Unchanged)</h2>
+      <p class="lead">
+        Press <strong>Tab</strong> here: focus enters the right-hand sidebar first because
+        DOM order still places <code>&lt;aside&gt;</code> before <code>&lt;div&gt;</code>.
+      </p>
+      <div class="layout layout-swapped">
+        <aside class="sidebar" aria-label="Swapped sidebar demo">
+          <h3>DOM #1 (order: 2)</h3>
+          <p><a href="index.html">Tab lands here FIRST</a></p>
+        </aside>
+        <div class="main-content card">
+          <h3>DOM #2 (order: 1)</h3>
+          <p>Displayed visually on the left, but reached second via keyboard Tab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2>3. Stretch: Conditional Column Stack (<code>.layout-stacked</code>)</h2>
+      <p class="lead">Simulates mobile stacking without media queries (automated on Day 30).</p>
+      <div class="layout layout-stacked">
+        <aside class="sidebar" aria-label="Stacked sidebar demo">
+          <h3>Stacked Sidebar</h3>
+          <p>Expands to 100% width cleanly above Main Content.</p>
+        </aside>
+        <div class="main-content card">
+          <h3>Stacked Main Content</h3>
+          <p>Follows naturally below with consistent vertical <code>gap</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div><h3>UST ELEVATE</h3><p>POD 15 &middot; Batch-Nov-2026-15</p></div>
+      <div><h3>Navigation</h3><p><a href="index.html">Home</a> &middot; <a href="trainees.html">Trainees</a></p></div>
+      <div><h3>Milestone</h3><p>Day 29 Flexbox Layouts</p></div>
+    </div>
+  </footer>
+</body>
+</html>

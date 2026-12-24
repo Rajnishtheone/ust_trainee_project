@@ -330,3 +330,82 @@ nav.navbar .nav-links a[aria-current="page"] {
   align-items: center;
   gap: var(--space-md);
 }
+
+/* ============================================================================
+ * Assignment 3: Sidebar + Main Content Layout (Section 5)
+ *
+ * Observed resize behaviour:
+ *   As the browser window grows or shrinks horizontally, `.sidebar` stays locked
+ *   at exactly 250px (`flex: 0 0 var(--sidebar-width)` — zero grow, zero shrink),
+ *   while `.main-content` (`flex: 1`) absorbs 100% of the width changes cleanly.
+ *
+ * Visual swap via `order` (`.layout-swapped`):
+ *   Adding `.layout-swapped` moves `.sidebar` visually to the right (`order: 2`)
+ *   and `.main-content` to the left (`order: 1`) without editing HTML source.
+ *   Would NOT ship this indiscriminately on a real accessible page because visual
+ *   order diverges from DOM/tab order.
+ *
+ * Stretch (`.layout-stacked`, no media query yet):
+ *   Switches the container to `flex-direction: column` and resets sidebar width
+ *   to `100%`. On Day 30, wrapping this rule inside `@media (max-width: 768px)`
+ *   makes the stacking trigger automatically based on viewport width.
+ *
+ * Reflection (Keyboard-only user experience with `order` reordering):
+ *   Tabbing moves focus through elements in HTML DOM order, not CSS `order`.
+ *   If sidebar links appear first in HTML yet sit visually on the right side,
+ *   a keyboard-only user sees focus jump awkwardly right-to-left instead of
+ *   following a natural left-to-right reading flow.
+ * ============================================================================ */
+.layout {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: flex-start;
+}
+
+.layout .sidebar {
+  flex: 0 0 var(--sidebar-width);
+  background-color: var(--color-bg-alt);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.layout .main-content {
+  flex: 1;
+  min-width: 0; /* Lets wide inner content shrink/scroll instead of overflowing */
+}
+
+.sidebar-menu {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.sidebar-menu a {
+  display: block;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.sidebar-menu a:hover {
+  background-color: var(--color-header-tint);
+  text-decoration: none;
+}
+
+/* Visual swap demo (HTML order unchanged) */
+.layout-swapped .sidebar { order: 2; }
+.layout-swapped .main-content { order: 1; }
+
+/* Stretch: Conditional stacked layout (no @media yet — Day 30 preview) */
+.layout-stacked {
+  flex-direction: column;
+}
+
+.layout-stacked .sidebar {
+  flex: 0 0 auto;
+  width: 100%;
+}
