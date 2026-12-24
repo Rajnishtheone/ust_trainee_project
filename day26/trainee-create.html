@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Trainee — UST ELEVATE Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip link is the FIRST focusable element on every page -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>UST ELEVATE Trainee Portal</h1>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="batches.html">Batches</a>
+      <a href="trainee-create.html" aria-current="page">Add Trainee</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <h2>Add a Trainee</h2>
+    <p class="lead">
+      Client-side HTML5 checks catch common input mistakes early; Sprint 2's Flask API validation remains the real server-side guard.
+    </p>
+
+    <form action="/api/v1/trainees" method="POST">
+      <fieldset>
+        <legend>Trainee Details</legend>
+
+        <div class="field">
+          <label for="name">Full Name (required)</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name"
+            placeholder="e.g. Alice Johnson"
+            autofocus>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address (required)</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="alice@example.com">
+        </div>
+
+        <div class="field">
+          <label for="score">Assessment Score (0–100, required)</label>
+          <input
+            type="number"
+            id="score"
+            name="score"
+            required
+            min="0"
+            max="100"
+            step="1"
+            aria-describedby="score-hint"
+            placeholder="e.g. 85">
+          <p id="score-hint" class="hint">Enter a whole number between 0 and 100.</p>
+        </div>
+
+        <div class="field">
+          <label for="joined">Joined Date (required)</label>
+          <input type="date" id="joined" name="joined" required>
+        </div>
+
+        <div class="field">
+          <label for="batch">Batch (required)</label>
+          <select id="batch" name="batch_id" required>
+            <option value="">-- Select a batch --</option>
+            <optgroup label="Sprint 1">
+              <option value="1">Sprint1-Batch</option>
+            </optgroup>
+            <optgroup label="Sprint 2">
+              <option value="2">Sprint2-Batch</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="city">Location (optional)</label>
+          <input type="text" id="city" name="city" list="cities" placeholder="Start typing a city">
+          <datalist id="cities">
+            <option value="Noida">
+            <option value="Thiruvananthapuram">
+            <option value="Bengaluru">
+            <option value="Chennai">
+            <option value="Kochi">
+          </datalist>
+        </div>
+      </fieldset>
+
+      <!-- Stretch: Grouped radio buttons (mutually exclusive via shared name="status") -->
+      <fieldset>
+        <legend>Enrollment Status</legend>
+        <div class="inline-options">
+          <label><input type="radio" name="status" value="active" checked> Active</label>
+          <label><input type="radio" name="status" value="paused"> Paused</label>
+          <label><input type="radio" name="status" value="completed"> Completed</label>
+        </div>
+      </fieldset>
+
+      <!-- Stretch: Grouped checkboxes (zero, one, or multiple allowed) -->
+      <fieldset>
+        <legend>Tags (optional)</legend>
+        <div class="inline-options">
+          <label><input type="checkbox" name="tags" value="remote"> Remote</label>
+          <label><input type="checkbox" name="tags" value="mentor-assigned"> Mentor assigned</label>
+          <label><input type="checkbox" name="tags" value="pod-lead"> POD lead</label>
+        </div>
+      </fieldset>
+
+      <!--
+        Explicit button types:
+        Every <button> inside a <form> states its type explicitly. If Cancel omitted
+        type="button", HTML defaults it to type="submit", meaning clicking Cancel would
+        trigger form validation and accidentally attempt to POST the trainee data.
+      -->
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Create Trainee</button>
+        <button type="reset" class="btn btn-secondary">Clear Form</button>
+        <button type="button" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 UST ELEVATE · Pre-Onboarding Python Full-Stack Program (POD 15)</p>
+  </footer>
+
+  <!--
+    Reflection (Submitting with empty score vs score = 200):
+    1) Empty score: Browser blocks submission before any network request fires, focuses the
+       score input, and shows a native prompt ("Please fill out this field").
+    2) Score = 200: Browser blocks submission again before sending a POST request, highlights
+       the score field, and displays a range error ("Value must be less than or equal to 100").
+  -->
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* WCAG AA Contrast Audit (approx. ratios against #FFFFFF):
+ * - Body text #1A202C on #FFFFFF: ~16.3:1 (passes AA 4.5:1)
+ * - Navy primary #1B3A6B on #FFFFFF (and #FFFFFF on #1B3A6B): ~11.3:1 (passes AA 4.5:1)
+ * - Muted text #4A5568 on #FFFFFF: ~7.5:1 (passes AA 4.5:1; replaces light grey #AAAAAA ~2.3:1)
+ * - Focus ring #0F6E56 on #FFFFFF: ~6.2:1 (passes AA UI contrast 3:1)
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  line-height: 1.6;
+  color: #1A202C;
+  background-color: #FFFFFF;
+}
+
+/* Skip link: first focusable element, visually hidden until focused */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.6rem 1rem;
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Visible focus indicator everywhere (never outline: none without replacement) */
+:focus-visible {
+  outline: 2px solid #0F6E56;
+  outline-offset: 2px;
+}
+
+header {
+  border-bottom: 2px solid #1B3A6B;
+  padding: 1rem 0;
+  margin-bottom: 1.5rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem;
+  color: #1B3A6B;
+  font-size: 1.65rem;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 1rem;
+  padding: 0.25rem 0.4rem;
+  color: #1B3A6B;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+}
+
+.breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+  color: #4A5568;
+}
+
+.breadcrumb a {
+  color: #1B3A6B;
+  margin-right: 0.25rem;
+  padding: 0;
+}
+
+main h2 {
+  color: #1B3A6B;
+  margin-top: 0.25rem;
+}
+
+.lead {
+  color: #4A5568;
+}
+
+.card, section, article {
+  border: 1px solid #CBD5E0;
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background-color: #FFFFFF;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #1B3A6B;
+  margin-bottom: 0.5rem;
+}
+
+th, td {
+  border: 1px solid #CBD5E0;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+}
+
+thead th {
+  background-color: #EBF4FF;
+  color: #1B3A6B;
+}
+
+tbody th {
+  background-color: #F7FAFC;
+  font-weight: 600;
+}
+
+tfoot td {
+  background-color: #EDF2F7;
+  font-weight: 700;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.actions-cell a {
+  color: #1B3A6B;
+  font-weight: 600;
+  margin-right: 0.65rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #9B2C2C;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: #9B2C2C;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.icon-btn:hover {
+  background-color: #FFF5F5;
+}
+
+/* Definition list (detail view) */
+dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.45rem 1rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+dt {
+  font-weight: 700;
+  color: #1B3A6B;
+}
+
+dd {
+  margin: 0;
+}
+
+/* Forms */
+fieldset {
+  border: 1px solid #94A3B8;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+legend {
+  font-weight: 700;
+  color: #1B3A6B;
+  padding: 0 0.4rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field input[type="date"],
+.field select {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #64748B;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #1A202C;
+  background-color: #FFFFFF;
+}
+
+.hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: #4A5568;
+}
+
+.inline-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1.25rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border-radius: 5px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid #1B3A6B;
+}
+
+.btn-primary {
+  background-color: #1B3A6B;
+  color: #FFFFFF;
+}
+
+.btn-secondary {
+  background-color: #FFFFFF;
+  color: #1B3A6B;
+}
+
+footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #CBD5E0;
+  font-size: 0.92rem;
+  color: #4A5568;
+}
