@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Units &amp; Fluid Math — Day 28 Assignment 1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="page-container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_units.html" aria-current="page">Units</a></li>
+          <li><a href="assignment2_tokens.html">Tokens</a></li>
+          <li><a href="assignment3_typography.html">Typography</a></li>
+          <li><a href="assignment4_colour.html">Colour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="card">
+      <h2 class="clamp-demo-heading">Fluid Heading: clamp(1.5rem, 4vw, 3rem)</h2>
+      <p class="lead">
+        Resize this browser window slowly from mobile (~375px) to desktop (~1440px).
+        This heading scales smoothly between 24px and 48px inside a container capped by
+        <code>min(90%, 1200px)</code>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. Nested <code>1.5em</code> Compounding Bug</h2>
+      <div class="em-level-1">
+        Level 1 (<code>1.5em</code> = 24px)
+        <div class="em-level-2">
+          Level 2 (<code>1.5em</code> = 36px)
+          <div class="em-level-3">
+            Level 3 (<code>1.5em</code> = 54px!)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Fixed With <code>1.5rem</code> (Predictable at Every Depth)</h2>
+      <div class="rem-level-1">
+        Level 1 (<code>1.5rem</code> = 24px)
+        <div class="rem-level-2">
+          Level 2 (<code>1.5rem</code> = 24px)
+          <div class="rem-level-3">
+            Level 3 (<code>1.5rem</code> = 24px)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Stretch: Two-Column Layout Using <code>calc()</code> (No Flex/Grid)</h2>
+      <div class="calc-two-col">
+        <aside class="calc-sidebar">
+          <strong>Sidebar</strong>
+          <p>Fixed <code>250px</code> width.</p>
+        </aside>
+        <div class="calc-main">
+          <strong>Main Column</strong>
+          <p>Sized with <code>calc(100% - 250px - 2rem)</code> leaving a crisp <code>2rem</code> gap.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 28 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>

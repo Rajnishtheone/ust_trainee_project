@@ -1,0 +1,99 @@
+/* Universal reset (kept first, continuing Day 27) */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base root font size: 1rem = 16px everywhere */
+:root {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #374151;
+  background-color: #FFFFFF;
+}
+
+/* ============================================================================
+ * Assignment 1: Units (em vs rem), min(), clamp(), and calc()
+ *
+ * 1) Nested em bug (each nested level sets font-size: 1.5em):
+ *    Root = 16px
+ *    - .em-level-1 (1.5em) -> 16 x 1.5 = 24px
+ *    - .em-level-2 (1.5em) -> 24 x 1.5 = 36px
+ *    - .em-level-3 (1.5em) -> 36 x 1.5 = 54px (unexpectedly huge!)
+ *    (Equivalent master-class example starting from 20px: 20 -> 30 -> 45px.)
+ *
+ * 2) Fixed with rem (always relative to :root 16px):
+ *    - .rem-level-1 (1.5rem) -> 24px
+ *    - .rem-level-2 (1.5rem) -> 24px
+ *    - .rem-level-3 (1.5rem) -> 24px (predictable at any depth)
+ *
+ * 3) Observed clamp(1.5rem, 4vw, 3rem) & min(90%, 1200px) at three widths:
+ *    - Mobile (375px):   4vw = 15px -> clamped to min 1.5rem (24px); container = 337.5px
+ *    - Tablet (900px):   4vw = 36px -> fluid middle 2.25rem (36px); container = 810px
+ *    - Desktop (1440px): 4vw = 57.6px -> clamped to max 3rem (48px); container = 1200px cap
+ *
+ * Reflection (Why rem is this programme's default over em):
+ *    In my measured test, three identical 1.5em rules compounded from 16px to
+ *    24px, 36px, and 54px because each child multiplied its parent's computed
+ *    size. Switching to 1.5rem anchored every level to the single 16px root,
+ *    keeping all three reliably at 24px regardless of nesting depth.
+ * ============================================================================ */
+
+.page-container {
+  width: min(90%, 1200px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.clamp-demo-heading {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1.2;
+}
+
+.em-level-1,
+.em-level-2,
+.em-level-3 {
+  font-size: 1.5em; /* Deliberate nested-em bug demonstration */
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border: 1px solid #B91C1C; /* 1px hairline border (px justified) */
+}
+
+.rem-level-1,
+.rem-level-2,
+.rem-level-3 {
+  font-size: 1.5rem; /* Fixed: always 24px relative to :root */
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  border: 1px solid #0F6E56; /* 1px hairline border (px justified) */
+}
+
+/* Stretch: Two-column layout via calc() without Flexbox or Grid */
+.calc-two-col::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.calc-sidebar {
+  float: left;
+  width: 250px; /* Fixed px sidebar required by Assignment 1 Stretch */
+  padding: 1rem;
+  background-color: #F3F4F6;
+  border: 1px solid #D1D5DB;
+}
+
+.calc-main {
+  float: left;
+  width: calc(100% - 250px - 2rem); /* Remaining width minus 2rem gap */
+  margin-left: 2rem;
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 1px solid #D1D5DB;
+}
