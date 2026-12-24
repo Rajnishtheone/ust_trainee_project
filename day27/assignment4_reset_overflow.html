@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset, Collapsing &amp; Overflow — Day 27 Assignment 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_cascade.html">Cascade</a></li>
+          <li><a href="assignment3_box_model.html">Box Model</a></li>
+          <li><a href="assignment4_reset_overflow.html" aria-current="page">Reset &amp; Overflow</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="card">
+      <h2>1. Vertical Margin Collapsing</h2>
+      <p>The gap between the two blocks below measures <strong>24px</strong> (the larger margin), not <code>24px + 16px = 40px</code>.</p>
+      <div class="collapse-demo-area">
+        <p class="collapse-first">Block 1 (<code>margin-bottom: 24px</code>)</p>
+        <p class="collapse-second">Block 2 (<code>margin-top: 16px</code>)</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Table Wrapper (<code>overflow-x: auto</code>)</h2>
+      <p>This deliberately wide table scrolls inside its wrapper instead of breaking the page width.</p>
+      <div class="gradebook-wrapper">
+        <table class="wide-sample-table">
+          <caption>Wide Scrollable Gradebook Preview</caption>
+          <thead>
+            <tr>
+              <th scope="col">Trainee</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Sprint 1 CLI</th>
+              <th scope="col">Sprint 2 API</th>
+              <th scope="col">SQL Exam</th>
+              <th scope="col">ORM Demo</th>
+              <th scope="col">Day 27 CSS</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alice Johnson</th>
+              <td>Sprint1-Batch</td>
+              <td>92</td>
+              <td>90</td>
+              <td>94</td>
+              <td>91</td>
+              <td>93</td>
+              <td>Passing</td>
+            </tr>
+            <tr>
+              <th scope="row">Bob Verma</th>
+              <td>Sprint1-Batch</td>
+              <td>68</td>
+              <td>71</td>
+              <td>66</td>
+              <td>70</td>
+              <td>69</td>
+              <td>Passing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Stretch: All Four <code>overflow</code> Values Side by Side</h2>
+      <div class="overflow-grid">
+        <div class="overflow-item">
+          <h3>visible (default)</h3>
+          <div class="overflow-box ov-visible">
+            Content taller than 100px spills outside the container border directly over the area below it, illustrating why unconstrained text can overlap neighbouring layout elements.
+          </div>
+        </div>
+        <div class="overflow-item">
+          <h3>hidden</h3>
+          <div class="overflow-box ov-hidden">
+            Content taller than 100px is clipped sharply at the container edge with no scrollbar, hiding everything beyond the box boundaries.
+          </div>
+        </div>
+        <div class="overflow-item">
+          <h3>scroll</h3>
+          <div class="overflow-box ov-scroll">
+            Content taller than 100px gets scrollbars permanently reserved on the container edges, even if text later shrinks to fit comfortably inside.
+          </div>
+        </div>
+        <div class="overflow-item">
+          <h3>auto</h3>
+          <div class="overflow-box ov-auto">
+            Content taller than 100px gets a scrollbar automatically only when needed—clean and ideal for responsive tables and panels.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 27 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
