@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f172a"/>
+  <circle cx="320" cy="170" r="46" fill="#3182ce"/>
+  <polygon points="308,148 308,192 346,170" fill="#ffffff"/>
+  <text x="320" y="255" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#f8fafc" text-anchor="middle">Sprint 2 External Review Demo</text>
+  <text x="320" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94a3b8" text-anchor="middle">Preview Frame (Captions Track Ready)</text>
+</svg>
