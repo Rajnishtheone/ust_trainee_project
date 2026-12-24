@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainee Portal — Links &amp; Navigation</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; max-width: 820px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a202c; }
+    nav a { margin-right: 1rem; color: #2b6cb0; text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    section { margin-top: 2rem; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .spacer { min-height: 360px; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #cbd5e0; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>UST ELEVATE Trainee Portal</h1>
+    <!-- Relative links keep internal navigation working after folder moves or domain changes -->
+    <nav aria-label="Primary navigation">
+      <a href="assignment1_links.html">Home</a>
+      <a href="trainees.html">Trainees</a>
+      <a href="about.html">About</a>
+      <a href="#stats">Jump to Stats</a>
+      <a href="assignment2_images.html">Images</a>
+      <a href="assignment3_media.html">Media</a>
+      <a href="assignment4_table.html">Gradebook</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="spacer">
+      <h2>Welcome to Sprint 3</h2>
+      <p>
+        Every link in the navigation bar above uses a <strong>relative path</strong> so this three-page site
+        (<code>assignment1_links.html</code>, <code>trainees.html</code>, and <code>about.html</code>) continues
+        working even if the entire folder is moved to another location on disk.
+      </p>
+      <p>
+        Click <a href="#stats">Jump to Stats</a> to scroll directly to the cohort stats section further down this page.
+      </p>
+      <p>
+        Need help? <a href="mailto:support@ustelevate.example.com?subject=Trainee%20Portal%20Help">Email Trainee Support</a>
+        or call <a href="tel:+911234567890">+91 12345 67890</a>.
+      </p>
+    </section>
+
+    <section id="stats">
+      <h2>Cohort Quick Stats</h2>
+      <ul>
+        <li>Cohort: Batch-Nov-2026-15 (POD 15)</li>
+        <li>Current Track: Sprint 3 — HTML5, CSS &amp; JavaScript</li>
+        <li>Pages in Mini-Site: 3 cross-linked pages (Home, Trainees, About)</li>
+      </ul>
+      <p><a href="#top">Back to top</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <!--
+      Security note: target="_blank" paired with rel="noopener noreferrer" prevents the newly opened
+      page from accessing window.opener (mitigating reverse tabnabbing) and avoids sending the
+      referring page URL in the HTTP Referer header.
+    -->
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a"
+       target="_blank" rel="noopener noreferrer">Read HTML Anchor Docs on MDN</a>
+  </footer>
+
+  <!--
+    Reflection (What breaks with absolute URLs for internal navigation):
+    If internal nav links hardcoded https://old-domain.example/about.html instead of relative
+    paths like about.html, every link would break or redirect to the wrong server the moment
+    the site moves to a staging URL, production domain, or local folder on another machine.
+    Relative paths stay decoupled from the host and folder location.
+  -->
+</body>
+</html>
