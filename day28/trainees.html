@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainees — UST ELEVATE Trainee Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="page-container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html" aria-current="page">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_units.html">Units</a></li>
+          <li><a href="assignment2_tokens.html">Tokens</a></li>
+          <li><a href="assignment3_typography.html">Typography</a></li>
+          <li><a href="assignment4_colour.html">Colour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="card">
+      <h2>All Trainees</h2>
+      <p class="lead">Long emails truncate cleanly with the three-property ellipsis pattern; delete buttons reuse <code>currentColor</code> borders.</p>
+      <p><a href="trainee-create.html" class="btn btn-primary">+ Add New Trainee</a></p>
+
+      <div class="gradebook-wrapper">
+        <table>
+          <caption>Sprint 1 &amp; Sprint 2 &mdash; Trainee Gradebook</caption>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Score</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alice Johnson</th>
+              <td><span class="truncate-text" title="alice.johnson@ustelevate.example.com">alice.johnson@ustelevate.example.com</span></td>
+              <td><span class="status-label">Sprint 1</span></td>
+              <td>92</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=1" aria-label="View Alice Johnson">View</a>
+                <a href="trainee-edit.html?id=1" aria-label="Edit Alice Johnson">Edit</a>
+                <button type="button" class="icon-btn icon-btn-danger" aria-label="Delete Alice Johnson">&times;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bob Verma</th>
+              <td><span class="truncate-text" title="bob.verma@ustelevate.example.com">bob.verma@ustelevate.example.com</span></td>
+              <td><span class="status-label">Sprint 1</span></td>
+              <td>68</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=2" aria-label="View Bob Verma">View</a>
+                <a href="trainee-edit.html?id=2" aria-label="Edit Bob Verma">Edit</a>
+                <button type="button" class="icon-btn icon-btn-danger" aria-label="Delete Bob Verma">&times;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Charlie Nair</th>
+              <td><span class="truncate-text" title="charlie.nair.kazhakkoottam@ustelevate.example.com">charlie.nair.kazhakkoottam@ustelevate.example.com</span></td>
+              <td><span class="status-label">Sprint 2</span></td>
+              <td>78</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=3" aria-label="View Charlie Nair">View</a>
+                <a href="trainee-edit.html?id=3" aria-label="Edit Charlie Nair">Edit</a>
+                <button type="button" class="icon-btn icon-btn-danger" aria-label="Delete Charlie Nair">&times;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Priya Menon</th>
+              <td><span class="truncate-text" title="priya.menon@ustelevate.example.com">priya.menon@ustelevate.example.com</span></td>
+              <td><span class="status-label">Sprint 2</span></td>
+              <td>86</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=4" aria-label="View Priya Menon">View</a>
+                <a href="trainee-edit.html?id=4" aria-label="Edit Priya Menon">Edit</a>
+                <button type="button" class="icon-btn icon-btn-danger" aria-label="Delete Priya Menon">&times;</button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Rohan Das</th>
+              <td><span class="truncate-text" title="rohan.das@ustelevate.example.com">rohan.das@ustelevate.example.com</span></td>
+              <td><span class="status-label">Sprint 2</span></td>
+              <td>76</td>
+              <td class="actions-cell">
+                <a href="trainee-detail.html?id=5" aria-label="View Rohan Das">View</a>
+                <a href="trainee-edit.html?id=5" aria-label="Edit Rohan Das">Edit</a>
+                <button type="button" class="icon-btn icon-btn-danger" aria-label="Delete Rohan Das">&times;</button>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Average Score (5 trainees)</td>
+              <td colspan="2">80.0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 28 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>

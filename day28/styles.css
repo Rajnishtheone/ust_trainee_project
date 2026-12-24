@@ -519,3 +519,127 @@ small, .caption { font-size: 0.875rem; color: var(--color-muted); }
   text-overflow: ellipsis; /* 3. Display '...' */
   max-width: 180px;        /* Triggers truncation on genuinely long strings */
 }
+
+/* ============================================================================
+ * Assignment 4: Colour Formats, Gradients, currentColor & HSL Variants
+ *
+ * Why each colour format was chosen:
+ *   - hex  (--color-navy, --color-teal): compact standard for solid brand tones.
+ *   - rgba (--color-overlay): adds alpha transparency (0.14) for subtle overlays
+ *     without changing the opacity of child text inside the box.
+ *   - hsl  (--color-teal-*): easiest for creating light/base/dark shades by
+ *     changing ONLY the Lightness value while keeping Hue (165) and Saturation
+ *     (70%) identical.
+ *
+ * Reflection (Reskinning primary colour for a new teammate):
+ *   A new teammate only needs to change ONE line in `:root`:
+ *     `--color-navy: #1B3A6B;`
+ *   That single edit automatically updates the header, navigation bar, hero
+ *   gradient start colour, headings, primary buttons, borders, and table headers
+ *   across every HTML page in the project.
+ * ============================================================================ */
+
+:root {
+  --color-overlay: rgba(27, 58, 107, 0.14); /* Transparent navy wash */
+  --color-teal-light: hsl(165, 70%, 88%);   /* Lightness 88% (same H=165, S=70%) */
+  --color-teal-base: hsl(165, 70%, 25%);    /* Lightness 25% */
+  --color-teal-dark: hsl(165, 70%, 15%);    /* Lightness 15% */
+  --color-badge-inner: hsl(45, 95%, 94%);   /* Soft cream centre for radial badge */
+  --color-badge-outer: hsl(45, 92%, 75%);   /* Warm amber edge */
+}
+
+/* Linear gradient hero banner (no image file required) */
+.hero {
+  background-color: var(--color-navy);
+  background-image: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+  color: var(--color-white);
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.hero h2 {
+  color: var(--color-white);
+  margin-bottom: var(--space-sm);
+}
+
+.hero p {
+  color: var(--color-white);
+  opacity: 0.94;
+  margin-bottom: var(--space-md);
+}
+
+/* Radial gradient badge */
+.badge-radial {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-md);
+  background-image: radial-gradient(circle, var(--color-badge-inner), var(--color-badge-outer));
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* Semi-transparent rgba() overlay panel */
+.overlay-panel {
+  background-color: var(--color-overlay);
+  border: var(--border-thin) solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+/* currentColor reuses text colour for border automatically—zero repetition */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-teal);
+  background-color: var(--color-bg);
+  border: var(--border-thin) solid currentColor;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-teal-light);
+}
+
+.icon-btn-danger {
+  color: var(--color-danger);
+  border-color: currentColor;
+}
+
+/* Stretch: HSL variants side by side (H=165, S=70% unchanged; only L varies) */
+.hsl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.hsl-tile {
+  flex: 1 1 180px;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  text-align: center;
+}
+
+.hsl-light {
+  background-color: var(--color-teal-light);
+  color: var(--color-teal-dark);
+  border: var(--border-thin) solid var(--color-teal-base);
+}
+
+.hsl-base {
+  background-color: var(--color-teal-base);
+  color: var(--color-white);
+}
+
+.hsl-dark {
+  background-color: var(--color-teal-dark);
+  color: var(--color-white);
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Colour &amp; Backgrounds — Day 28 Assignment 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="page-container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_units.html">Units</a></li>
+          <li><a href="assignment2_tokens.html">Tokens</a></li>
+          <li><a href="assignment3_typography.html">Typography</a></li>
+          <li><a href="assignment4_colour.html" aria-current="page">Colour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="hero">
+      <span class="badge-radial">Radial Gradient Badge</span>
+      <h2>Linear Gradient Hero Banner</h2>
+      <p>Generated purely in CSS using <code>--color-navy</code> and <code>--color-teal</code> &mdash; no image file needed.</p>
+      <a href="trainees.html" class="btn btn-secondary">Explore Gradebook</a>
+    </section>
+
+    <section class="card">
+      <h2>1. <code>rgba()</code> Overlay &amp; <code>currentColor</code> Borders</h2>
+      <div class="overlay-panel">
+        <p>Background uses <code>--color-overlay: rgba(27, 58, 107, 0.14)</code> so text stays crisp at full opacity.</p>
+        <div class="button-row">
+          <button type="button" class="icon-btn">Teal Action (currentColor)</button>
+          <button type="button" class="icon-btn icon-btn-danger">Delete Action (currentColor)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Stretch: HSL Lightness-Only Variations (Hue 165, Saturation 70%)</h2>
+      <div class="hsl-row">
+        <div class="hsl-tile hsl-light">Light &middot; hsl(165, 70%, 88%)</div>
+        <div class="hsl-tile hsl-base">Base &middot; hsl(165, 70%, 25%)</div>
+        <div class="hsl-tile hsl-dark">Dark &middot; hsl(165, 70%, 15%)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 28 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
