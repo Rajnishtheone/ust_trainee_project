@@ -460,3 +460,62 @@ select[required] {
   font-size: 0.875rem;
   color: var(--color-muted);
 }
+
+/* ============================================================================
+ * Assignment 3: Typography — Scale, Unitless Line-Height, Transform & Ellipsis
+ *
+ * Why unitless line-height (1.5 body, 1.2 headings) is required:
+ *   A fixed value like `line-height: 24px` fails to scale when a child element
+ *   changes font-size (causing cramped or overlapping lines). Unitless `1.5`
+ *   always multiplies the element's own computed font-size automatically.
+ *
+ * Stretch (clamp()-based fluid ranges):
+ *   - h1:   clamp(1.75rem, 4vw + 1rem, 3rem) -> readable 28px floor on small
+ *           phones, smooth scaling mid-range, capped at 48px on wide desktops.
+ *   - body: clamp(1rem, 0.5vw + 0.9rem, 1.125rem) -> 16px floor for crisp
+ *           mobile readability, gentle growth up to 18px on large screens.
+ *
+ * Reflection (Removing `overflow: hidden` from ellipsis rule):
+ *   With `white-space: nowrap` and `text-overflow: ellipsis` kept—but
+ *   `overflow: hidden` removed—the long text simply spills past the 180px box
+ *   with NO "..." appearing. That proves all three properties must be present
+ *   together for ellipsis truncation to activate.
+ * ============================================================================ */
+
+body {
+  font-size: clamp(1rem, 0.5vw + 0.9rem, 1.125rem);
+  font-weight: 400;
+  line-height: 1.5; /* Unitless */
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.2; /* Tighter unitless heading leading */
+}
+
+h1 { font-size: clamp(1.75rem, 4vw + 1rem, 3rem); }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; color: var(--color-navy); margin: var(--space-sm) 0 var(--space-xs); }
+small, .caption { font-size: 0.875rem; color: var(--color-muted); }
+
+/* Visual-only uppercase label: HTML remains normal-case for screen readers */
+.status-label {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em; /* em justified: tracks proportionally with font size */
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-header-tint);
+  color: var(--color-navy);
+}
+
+/* Three-property ellipsis truncation pattern */
+.truncate-text {
+  display: block;
+  white-space: nowrap;     /* 1. Force single line */
+  overflow: hidden;        /* 2. Clip overflow */
+  text-overflow: ellipsis; /* 3. Display '...' */
+  max-width: 180px;        /* Triggers truncation on genuinely long strings */
+}

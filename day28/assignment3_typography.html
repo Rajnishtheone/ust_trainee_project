@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typography System — Day 28 Assignment 3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="page-container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_units.html">Units</a></li>
+          <li><a href="assignment2_tokens.html">Tokens</a></li>
+          <li><a href="assignment3_typography.html" aria-current="page">Typography</a></li>
+          <li><a href="assignment4_colour.html">Colour</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="page-container">
+    <section class="card">
+      <h2>1. Font Stack &amp; <code>rem</code> Type Scale</h2>
+      <p>Font stack: <code>'Segoe UI', Roboto, Arial, Helvetica, sans-serif</code></p>
+      <p><strong>h1:</strong> <code>clamp(1.75rem, 4vw + 1rem, 3rem)</code> (unitless line-height <code>1.2</code>)</p>
+      <h2>h2: Section Heading (1.75rem / 28px)</h2>
+      <h3>h3: Subsection Heading (1.25rem / 20px)</h3>
+      <p>Body copy scales smoothly with <code>clamp(1rem, 0.5vw + 0.9rem, 1.125rem)</code> and unitless <code>line-height: 1.5</code>.</p>
+      <p><small>Small caption text (0.875rem / 14px) using <code>--color-muted</code>.</small></p>
+    </section>
+
+    <section class="card">
+      <h2>2. Screen-Reader-Safe <code>text-transform: uppercase</code></h2>
+      <p>Underlying HTML reads <code>Active</code> (normal case), styled visually as uppercase with subtle letter spacing:</p>
+      <p><span class="status-label">Active</span> <span class="status-label">Sprint 3</span></p>
+    </section>
+
+    <section class="card">
+      <h2>3. Three-Property Ellipsis Truncation (<code>max-width: 180px</code>)</h2>
+      <p>Short text stays untouched; long email truncates cleanly with <code>...</code>:</p>
+      <div class="gradebook-wrapper">
+        <table>
+          <caption>Ellipsis Truncation Behaviour Comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Case</th>
+              <th scope="col">Value (max-width: 180px)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Short</th>
+              <td><span class="truncate-text">Alice Johnson</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Long Email</th>
+              <td><span class="truncate-text" title="thiruvananthapuram.trainee.lead@ustelevate.example.com">thiruvananthapuram.trainee.lead@ustelevate.example.com</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 28 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
