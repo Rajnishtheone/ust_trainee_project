@@ -442,3 +442,86 @@ a[target="_blank"]::after {
   font-size: 0.92rem;
   color: #4B5563;
 }
+
+/* ============================================================================
+ * Assignment 3: The Box Model — content-box Surprise vs border-box Fix
+ *
+ * Measured / Observed Rendered Widths:
+ *   1) content-box (explicitly restored below for before/after comparison):
+ *      width: 300px + padding: 40px (20*2) + border: 4px (2*2) = 344px total
+ *   2) border-box:
+ *      width: 300px (padding + border included inside 300px) = 300px total
+ *
+ * Stretch (Three 200px cards inside a 600px row container):
+ *   - Under content-box: each card renders 200 + 32 + 4 = 236px (3 x 236 = 708px > 600px),
+ *     forcing the third card to wrap onto a second line.
+ *   - Under border-box: each card renders exactly 200px (3 x 200 = 600px),
+ *     fitting all three cards side by side in a single row.
+ *
+ * Reflection (Why border-box is applied universally via `*`):
+ *   Opting in per component invites subtle width mismatches every time someone
+ *   adds padding or a border to a new card, input, or column. Setting border-box
+ *   once at the top of `styles.css` keeps sizing math consistent across the whole
+ *   application automatically.
+ * ============================================================================ */
+
+.box-compare-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.box-content-demo {
+  box-sizing: content-box;   /* Deliberate override to reproduce the default bug */
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #B91C1C;
+  background-color: #FEF2F2;
+  color: #7F1D1D;
+}
+
+.box-border-demo {
+  box-sizing: border-box;
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #0F6E56;
+  background-color: #ECFDF5;
+  color: #064E3B;
+}
+
+/* Stretch: 600px inner row container */
+.row-demo-wrapper {
+  overflow-x: auto;
+  margin-top: 10px;
+  padding-bottom: 6px;
+}
+
+.row-demo-container {
+  box-sizing: content-box;
+  width: 600px;
+  border: 2px dashed #4B5563;
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #F9FAFB;
+}
+
+.row-card-broken {
+  box-sizing: content-box;
+  width: 200px;              /* Actual: 200 + 32 + 4 = 236px -> 3rd card WRAPS */
+  padding: 16px;
+  border: 2px solid #B91C1C;
+  background-color: #FEF2F2;
+  text-align: center;
+  font-weight: 600;
+}
+
+.row-card-fixed {
+  box-sizing: border-box;
+  width: 200px;              /* Actual: 200px -> all 3 cards fit in 600px */
+  padding: 16px;
+  border: 2px solid #0F6E56;
+  background-color: #ECFDF5;
+  text-align: center;
+  font-weight: 600;
+}

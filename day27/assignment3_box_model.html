@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Model Lab — Day 27 Assignment 3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>UST ELEVATE Trainee Portal</h1>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="trainees.html">Trainees</a></li>
+          <li><a href="batches.html">Batches</a></li>
+          <li><a href="trainee-create.html">Add Trainee</a></li>
+          <li><a href="assignment1_cascade.html">Cascade</a></li>
+          <li><a href="assignment3_box_model.html" aria-current="page">Box Model</a></li>
+          <li><a href="assignment4_reset_overflow.html">Reset &amp; Overflow</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container">
+    <section class="card">
+      <h2>1. Same <code>width: 300px</code>, Different Rendered Size</h2>
+      <p>Inspect both elements in DevTools &rarr; Computed to verify the 44px difference.</p>
+      <div class="box-compare-stack">
+        <div class="box-content-demo">
+          <strong>content-box:</strong> 300 + 40 padding + 4 border = <strong>344px wide</strong>
+        </div>
+        <div class="box-border-demo">
+          <strong>border-box:</strong> padding &amp; border included = <strong>300px wide</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Stretch: Three <code>200px</code> Cards Inside a <code>600px</code> Row</h2>
+      <h3>Broken with <code>content-box</code> (236px each = 708px &rarr; wraps!)</h3>
+      <div class="row-demo-wrapper">
+        <div class="row-demo-container">
+          <div class="row-card-broken">Card 1 (236px)</div>
+          <div class="row-card-broken">Card 2 (236px)</div>
+          <div class="row-card-broken">Card 3 (wrapped)</div>
+        </div>
+      </div>
+
+      <h3>Fixed with <code>border-box</code> (200px each = 600px &rarr; one clean row)</h3>
+      <div class="row-demo-wrapper">
+        <div class="row-demo-container">
+          <div class="row-card-fixed">Card 1 (200px)</div>
+          <div class="row-card-fixed">Card 2 (200px)</div>
+          <div class="row-card-fixed">Card 3 (200px)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 UST ELEVATE &middot; Day 27 CSS3 Core (POD 15)</p>
+    </div>
+  </footer>
+</body>
+</html>
