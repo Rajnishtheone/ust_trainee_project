@@ -1,0 +1,76 @@
+/* ============================================================================
+ * Day 31 Custom Stylesheet — Loaded FIRST before Bootstrap 5 CSS CDN
+ * Day 28 :root tokens remain intact for brand values Bootstrap doesn't cover.
+ * ============================================================================ */
+:root {
+  --color-navy: #1B3A6B;
+  --color-teal: #0F6E56;
+  --color-text: #374151;
+  --color-muted: #6B7280;
+  --color-border: #D1D5DB;
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F3F4F6;
+  --color-danger: #B91C1C;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+}
+
+/* Skip link (Day 26 accessibility preserved alongside Bootstrap) */
+.skip-link {
+  position: fixed;
+  top: var(--space-sm);
+  left: -9999px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  z-index: 1080;
+}
+
+.skip-link:focus-visible {
+  left: var(--space-sm);
+}
+
+/* Visible keyboard focus ring (Day 26-30 rule honoured) */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* Brand hero gradient powered by Day 28 tokens */
+.brand-hero {
+  background-color: var(--color-navy);
+  background-image: linear-gradient(135deg, var(--color-navy), var(--color-teal));
+}
+
+/* Day 30 custom CSS Grid layout for Assignment 4 Stretch comparison */
+.custom-grid-demo {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "content"
+    "sidebar"
+    "footer";
+  gap: var(--space-md);
+}
+
+.custom-grid-demo .cg-header  { grid-area: header; }
+.custom-grid-demo .cg-sidebar { grid-area: sidebar; }
+.custom-grid-demo .cg-content { grid-area: content; }
+.custom-grid-demo .cg-footer  { grid-area: footer; }
+
+@media (min-width: 768px) {
+  .custom-grid-demo {
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+      "header header"
+      "sidebar content"
+      "footer footer";
+  }
+}
