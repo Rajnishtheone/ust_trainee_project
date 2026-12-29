@@ -95,6 +95,49 @@
       </div>
     </section>
 
+        <!-- ASSIGNMENT 2: Bootstrap Typography & Semantic Structure -->
+    <section class="container mb-5" aria-labelledby="a2-heading">
+      <!--
+        Typography utility equivalents:
+        .display-4        ~= font-size: calc(1.475rem + 2.7vw); font-weight: 300; line-height: 1.2;
+        .lead             ~= font-size: 1.25rem; font-weight: 300;
+        .h4               ~= font-size: calc(1.275rem + 0.3vw); font-weight: 500; (visual only!)
+        .list-unstyled    ~= list-style: none; padding-left: 0;
+        .text-uppercase   ~= text-transform: uppercase; (replaces Day 28 .status-label transform)
+
+        Assignment 2 Reflection (Why class="h4" on <p> preserves accessibility):
+        Heading level (<h1>-<h6>) builds the document outline read by screen readers,
+        whereas `.h4` is purely a visual font-size/weight helper. Putting `class="h4"`
+        on a `<p>` keeps the outline free of skipped or unnecessary heading entries
+        while still giving that sidebar callout the visual hierarchy it needs.
+      -->
+      <h2 id="a2-heading" class="mb-3">Assignment 2: Typography &amp; Semantic Structure</h2>
+      <div class="p-4 bg-light border rounded mb-3">
+        <!-- Non-heading element styled visually with .h4 so the document outline stays clean -->
+        <p class="h4 mb-2">Cohort Quick Highlights (<code>&lt;p class="h4"&gt;</code>)</p>
+        <p class="mb-2">
+          <!-- .text-uppercase replaces Day 28's text-transform: uppercase rule -->
+          <span class="badge bg-secondary text-uppercase">Sprint 3 &middot; Active</span>
+        </p>
+        <!-- .list-unstyled replaces Day 28/29 list-style: none; padding-left: 0; -->
+        <ul class="list-unstyled mb-0">
+          <li>POD 15: Batch-Nov-2026-15</li>
+          <li>API Stack: Flask 3.x + SQLAlchemy 2.0 + MySQL 8.4</li>
+          <li>UI Track: HTML5 &rarr; CSS3 &rarr; Bootstrap 5</li>
+        </ul>
+      </div>
+
+      <!-- Stretch: Bootstrap blockquote with .blockquote-footer source citation -->
+      <figure class="p-3 bg-white border rounded mb-0">
+        <blockquote class="blockquote">
+          <p>Use native HTML semantics for structure first, and separate visual presentation from heading hierarchy.</p>
+        </blockquote>
+        <figcaption class="blockquote-footer mb-0">
+          Adapted from <cite title="MDN Web Docs — HTML Headings">MDN Web Docs</cite> &amp; UST ELEVATE Day 25&ndash;31 Guidelines
+        </figcaption>
+      </figure>
+    </section>
+
     <!-- NEXT_ASSIGNMENT -->
   </main>
 
@@ -110,3 +153,4 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
