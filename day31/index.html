@@ -138,6 +138,83 @@
       </figure>
     </section>
 
+        <!-- ASSIGNMENT 3: Colour & Spacing Utilities -->
+    <section class="container mb-5" aria-labelledby="a3-heading">
+      <!--
+        Assignment 3 Reflection (Readability & tradeoffs of utility classes):
+        Replacing custom CSS with Bootstrap utilities speeds up prototyping and removes
+        context-switching between HTML and styles.css. The tradeoff is noisier markup
+        when many utilities stack on one element (e.g. `p-3 border border-danger rounded`),
+        so I still reserve custom classes in styles.css for repeated brand components.
+      -->
+      <h2 id="a3-heading" class="mb-3">Assignment 3: Colour &amp; Spacing Utilities</h2>
+
+      <!-- Task 1: Three Day 28 hand-written rules replaced with Bootstrap utilities -->
+      <!-- Replacement #1 | Original Day 28 CSS: .error-text { color: var(--color-danger); margin-bottom: var(--space-sm); } -->
+      <p class="text-danger mb-2 fw-semibold">Score must be between 0 and 100. (<code>text-danger mb-2 fw-semibold</code>)</p>
+
+      <!-- Replacement #2 | Original Day 28 CSS: .banner-box { background-color: var(--color-navy); color: #fff; padding: var(--space-md); margin-bottom: var(--space-md); } -->
+      <div class="bg-primary text-white p-3 mb-3 rounded">
+        Welcome back, Rajnish &mdash; Sprint 3 Week 7 active. (<code>bg-primary text-white p-3 mb-3 rounded</code>)
+      </div>
+
+      <!-- Replacement #3 | Original Day 28 CSS: .surface-card { border: 1px solid var(--color-border); padding: var(--space-md); margin: var(--space-md) 0; background: var(--color-bg-alt); } -->
+      <div class="border p-3 my-3 bg-light rounded">
+        Cohort summary container using Bootstrap spacing scale (<code>p-3 my-3</code> = 1rem).
+      </div>
+
+      <!-- Task 2: Alert-style message boxes using text-*/border/padding (NOT .alert yet — that's Day 32) -->
+      <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+          <div class="text-danger border border-danger bg-light p-3 rounded">
+            <strong>Validation Error:</strong> Email address format is invalid (no <code>.alert</code> class yet).
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="text-success border border-success bg-light p-3 rounded">
+            <strong>Saved:</strong> Trainee record verified in MySQL test DB.
+          </div>
+        </div>
+      </div>
+
+      <!-- Task 3: ms-auto inside a flex row (ms-auto ~= margin-inline-start: auto; consumes free space on the start side) -->
+      <div class="d-flex flex-wrap align-items-center gap-2 border p-3 bg-white rounded mb-4">
+        <span class="fw-semibold">Flex Row Action Bar:</span>
+        <span class="text-muted">Left-aligned metadata</span>
+        <!-- ms-auto pushes this action right by absorbing remaining horizontal flex space -->
+        <a href="#a4-heading" class="btn btn-outline-primary btn-sm ms-auto">Jump to Section 4 &rarr;</a>
+      </div>
+
+      <!-- Stretch: Mapping Day 28 :root custom properties to closest Bootstrap 5 utilities -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped mb-0">
+          <caption>Day 28 Custom Properties vs Closest Bootstrap 5 Utility Equivalents</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day 28 Token</th>
+              <th scope="col">Value</th>
+              <th scope="col">Closest Bootstrap 5 Utility</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>--color-navy</code></th><td><code>#1B3A6B</code></td><td><code>.bg-primary</code> / <code>.text-primary</code> (custom theme override on Day 33)</td></tr>
+            <tr><th scope="row"><code>--color-teal</code></th><td><code>#0F6E56</code></td><td><code>.text-success</code> / <code>.bg-success</code></td></tr>
+            <tr><th scope="row"><code>--color-text</code></th><td><code>#374151</code></td><td><code>.text-body</code> / <code>.text-dark</code></td></tr>
+            <tr><th scope="row"><code>--color-muted</code></th><td><code>#6B7280</code></td><td><code>.text-muted</code> / <code>.text-secondary</code></td></tr>
+            <tr><th scope="row"><code>--color-border</code></th><td><code>#D1D5DB</code></td><td><code>.border</code></td></tr>
+            <tr><th scope="row"><code>--color-bg</code></th><td><code>#FFFFFF</code></td><td><code>.bg-white</code> / <code>.bg-body</code></td></tr>
+            <tr><th scope="row"><code>--color-bg-alt</code></th><td><code>#F3F4F6</code></td><td><code>.bg-light</code></td></tr>
+            <tr><th scope="row"><code>--color-danger</code></th><td><code>#B91C1C</code></td><td><code>.text-danger</code> / <code>.bg-danger</code></td></tr>
+            <tr><th scope="row"><code>--space-xs</code></th><td><code>0.25rem</code></td><td><code>.p-1</code> / <code>.m-1</code></td></tr>
+            <tr><th scope="row"><code>--space-sm</code></th><td><code>0.5rem</code></td><td><code>.p-2</code> / <code>.m-2</code></td></tr>
+            <tr><th scope="row"><code>--space-md</code></th><td><code>1rem</code></td><td><code>.p-3</code> / <code>.m-3</code></td></tr>
+            <tr><th scope="row"><code>--space-lg</code></th><td><code>2rem</code></td><td>Nearest: <code>.p-4</code> (1.5rem) or <code>.p-5</code> (3rem)</td></tr>
+            <tr><th scope="row"><code>--space-xl</code></th><td><code>4rem</code></td><td>Exceeds scale &mdash; keep custom token / CSS rule</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- NEXT_ASSIGNMENT -->
   </main>
 
@@ -153,4 +230,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
 
