@@ -11,9 +11,51 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- HEADER_SLOT -->
+    <!--
+    ASSIGNMENT 4, TASK 1: Navbar rebuilt with Bootstrap flex utilities
+    DevTools Computed Styles match Day 29's hand-written CSS exactly:
+      d-flex                  -> display: flex
+      justify-content-between -> justify-content: space-between
+      align-items-center      -> align-items: center
+      gap-3                   -> gap: 1rem
+    Assignment 4 Reflection: Confirming identical computed styles proves Bootstrap
+    utilities are not a separate layout engine — they are pre-named shorthand
+    classes that compile down to the exact same CSS declarations written by hand.
+  -->
+  <header class="bg-dark text-white">
+    <nav class="container d-flex flex-wrap justify-content-between align-items-center gap-3 py-3" aria-label="Primary navigation">
+      <a href="index.html" class="text-white text-decoration-none fw-bold fs-5">UST ELEVATE Portal</a>
 
-  <!-- HERO_SLOT -->
+      <!-- Primary links -->
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <a href="#a1-heading" class="text-white text-decoration-none">Grid</a>
+        <a href="#a2-heading" class="text-white text-decoration-none">Typography</a>
+        <a href="#a3-heading" class="text-white text-decoration-none">Utilities</a>
+        <a href="#a4-heading" class="text-white text-decoration-none">Flex &amp; Compare</a>
+      </div>
+
+      <!-- Task 2: Hidden on mobile (<768px), visible flex row at md+ (>=768px) -->
+      <form class="d-none d-md-flex align-items-center gap-2" role="search" action="#a4-heading" method="GET">
+        <label for="nav-search" class="visually-hidden">Search trainees</label>
+        <input id="nav-search" type="search" name="q" class="form-control form-control-sm" placeholder="Search trainees...">
+        <button type="submit" class="btn btn-outline-light btn-sm">Go</button>
+      </form>
+    </nav>
+  </header>
+
+    <!-- Task 3 (min-vh-100) + Assignment 2 (real h1 .display-4 & .lead) -->
+  <section class="brand-hero text-white min-vh-100 d-flex flex-column justify-content-center align-items-center text-center px-3" aria-labelledby="hero-heading">
+    <!-- min-vh-100 ~= min-height: 100vh; flex-column justify-content-center align-items-center ~= Day 29 centred hero -->
+    <div class="container">
+      <p class="text-uppercase fw-semibold mb-2">Sprint 3 &middot; Week 7 &middot; Day 31</p>
+      <h1 id="hero-heading" class="display-4 fw-bold mb-3">Trainee Portal, Rebuilt With Bootstrap 5</h1>
+      <p class="lead mx-auto mb-4" style="max-width: 60ch;">
+        Every Bootstrap grid class, typography helper, and utility class here translates
+        directly back to the CSS written by hand across Days 27&ndash;30.
+      </p>
+      <a href="#a1-heading" class="btn btn-light btn-lg">Explore Day 31 Sections</a>
+    </div>
+  </section>
 
   <main id="main-content" tabindex="-1" class="py-4">
     <!-- ASSIGNMENT 1: Bootstrap Grid (container, row, col, offset, order) -->
@@ -215,7 +257,47 @@
       </div>
     </section>
 
-    <!-- NEXT_ASSIGNMENT -->
+        <!-- ASSIGNMENT 4: Sizing (w-100), Display (d-none d-md-flex), Flex & Grid Comparison -->
+    <section class="container mb-4" aria-labelledby="a4-heading">
+      <h2 id="a4-heading" class="mb-3">Assignment 4: Sizing, Display, Flex &amp; Grid Comparison</h2>
+
+      <!-- Task 3: w-100 responsive banner image (w-100 ~= width: 100%; height: auto keeps aspect ratio) -->
+      <figure class="mb-4">
+        <img
+          src="assets/portal-banner.svg"
+          alt="UST ELEVATE Trainee Portal dark blue to teal banner reading Day 31 Bootstrap 5 Grid, Typography and Utility Classes"
+          width="1200"
+          height="240"
+          class="w-100 h-auto rounded border">
+        <figcaption class="small text-muted mt-1">Figure 1: Banner scaled fluidly across any viewport using <code>w-100 h-auto</code>.</figcaption>
+      </figure>
+
+      <!--
+        Stretch: Same layout built with Bootstrap .row/.col vs Day 30 CSS Grid
+        Which to choose for this specific page shell (header / sidebar / content / footer)?
+        - Day 30's custom CSS Grid (`grid-template-areas`) is cleaner for the outer
+          2D page skeleton because rows AND columns (plus full-width header/footer)
+          are named explicitly in one place.
+        - Bootstrap's `.row`/`.col` excels for 1D content rows inside `<main>` (card rows,
+          form field pairs) where you want rapid 12-column responsive proportions.
+        Using both together — CSS Grid outside, Bootstrap row/col inside — works well.
+      -->
+      <h3 class="h5 mb-2">Stretch A: Bootstrap <code>.row</code> / <code>.col</code> (12-Column Flexbox)</h3>
+      <div class="row g-2 mb-4">
+        <div class="col-12"><div class="p-2 bg-primary text-white rounded text-center">Header (<code>col-12</code>)</div></div>
+        <div class="col-12 col-md-4"><div class="p-3 bg-light border rounded h-100">Sidebar (<code>col-md-4</code>)</div></div>
+        <div class="col-12 col-md-8"><div class="p-3 bg-white border rounded h-100">Main Content (<code>col-md-8</code>)</div></div>
+        <div class="col-12"><div class="p-2 bg-secondary text-white rounded text-center">Footer (<code>col-12</code>)</div></div>
+      </div>
+
+      <h3 class="h5 mb-2">Stretch B: Day 30 Custom CSS Grid (<code>grid-template-areas</code>)</h3>
+      <div class="custom-grid-demo">
+        <div class="cg-header p-2 bg-primary text-white rounded text-center">Header (<code>grid-area: header</code>)</div>
+        <div class="cg-sidebar p-3 bg-light border rounded">Sidebar (<code>grid-area: sidebar</code>, 240px)</div>
+        <div class="cg-content p-3 bg-white border rounded">Main Content (<code>grid-area: content</code>, 1fr)</div>
+        <div class="cg-footer p-2 bg-secondary text-white rounded text-center">Footer (<code>grid-area: footer</code>)</div>
+      </div>
+    </section>
   </main>
 
   <footer class="container-fluid bg-light border-top py-4 mt-4">
@@ -230,5 +312,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
 
 
