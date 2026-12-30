@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — UST ELEVATE Trainee Portal (Day 32)</title>
+  <!-- Load order: custom styles.css FIRST, Bootstrap 5.3.3 CDN SECOND -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!--
+    ASSIGNMENT 1: Responsive Navbar (navbar-expand-lg + working hamburger collapse)
+    Why BOTH `.active` AND `aria-current="page"` are required on the current link:
+      - `.active` is purely visual Bootstrap styling (highlights the link for sighted users).
+      - `aria-current="page"` communicates to screen readers and assistive technology that
+        this link represents the page currently open.
+
+    Assignment 1 Reflection (Keyboard-only hamburger menu test below 992px):
+      With the mouse untouched, pressing Tab reaches the Skip link first, then the brand link,
+      then the `.navbar-toggler` button with a visible teal focus ring. Pressing Enter or Space
+      expands `#mainNav` and updates `aria-expanded` from "false" to "true"; continuing to Tab
+      steps through Home, Trainees, Add Trainee, and Alice Detail in DOM order. Pressing Enter
+      or Space again on the toggler collapses the menu back cleanly (`aria-expanded="false"`).
+  -->
+  <header>
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark" aria-label="Primary navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">UST ELEVATE Portal</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="trainees.html">Trainees</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="trainee-create.html">Add Trainee</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="trainee-detail.html?id=1">Alice Detail</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="brand-hero text-white py-5 mb-4">
+      <div class="container">
+        <span class="badge bg-light text-dark text-uppercase mb-2">Sprint 3 &middot; Day 32</span>
+        <h1 class="display-5 fw-bold mb-3">Bootstrap 5 Component Library</h1>
+        <p class="lead mb-4" style="max-width: 62ch;">
+          Responsive collapsing navigation, trainee cards, accessible forms with feedback states,
+          styled gradebook tables, and confirm-before-delete modals protecting Day 24's DELETE route.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="trainees.html" class="btn btn-light btn-lg">Browse Trainees</a>
+          <a href="trainee-create.html" class="btn btn-outline-light btn-lg">Add a Trainee</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <figure class="mb-4">
+        <img
+          src="assets/portal-banner.svg"
+          alt="Dark blue to teal banner reading UST ELEVATE Component Library Day 32"
+          width="1200"
+          height="220"
+          class="img-fluid rounded border w-100">
+        <figcaption class="small text-muted mt-1">All Bootstrap components preserve Day 25&ndash;26 semantic HTML and accessibility rules.</figcaption>
+      </figure>
+
+      <div class="row row-cols-1 row-cols-md-3 g-3">
+        <div class="col">
+          <article class="card h-100 brand-card-accent">
+            <div class="card-body">
+              <h2 class="h5 card-title">Trainees Directory <span class="badge bg-primary ms-1">5</span></h2>
+              <p class="card-text text-muted">Responsive card row, featured horizontal card, pagination stretch, and confirm-delete modals.</p>
+              <a href="trainees.html" class="btn btn-outline-primary btn-sm">Open Trainees</a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card h-100 brand-card-accent">
+            <div class="card-body">
+              <h2 class="h5 card-title">Create Trainee Form</h2>
+              <p class="card-text text-muted">Styled controls, floating email label, input group, dismissible alert, and validation feedback.</p>
+              <a href="trainee-create.html" class="btn btn-outline-primary btn-sm">Open Form</a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card h-100 brand-card-accent">
+            <div class="card-body">
+              <h2 class="h5 card-title">Trainee Profile &amp; Breadcrumb</h2>
+              <p class="card-text text-muted">Single-record view for Alice Johnson featuring an accessible breadcrumb trail.</p>
+              <a href="trainee-detail.html?id=1" class="btn btn-outline-primary btn-sm">View Alice</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Sprint Progress indicator (Section 5.3 with proper ARIA attributes) -->
+      <section class="card mt-4" aria-labelledby="progress-heading">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 id="progress-heading" class="h6 mb-0">Sprint 3 Component Rebuild Progress</h2>
+            <span class="badge text-bg-success">Day 32</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Sprint 3 completion" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" style="width: 80%;">80%</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bg-light border-top py-3">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small text-muted">
+      <span>&copy; 2026 UST ELEVATE &middot; POD 15 (Batch-Nov-2026-15)</span>
+      <span>Day 32 &middot; Bootstrap 5 Components</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
