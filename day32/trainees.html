@@ -211,7 +211,221 @@
       </ul>
     </nav>
 
-    <!-- TABLE_AND_MODALS_SLOT -->
+        <!--
+      ASSIGNMENT 4: Styled Accessible Gradebook Table + Confirm-Before-Delete Modals
+      Week 8 JavaScript Wiring Plan:
+        1) Attach a click listener to each modal's `.js-confirm-delete` button (NOT the row's
+           Delete button and NOT Cancel).
+        2) Read `data-trainee-id` and `data-delete-url` (`/api/v1/trainees/<id>`) from the
+           clicked confirm button, disable the button + show a spinner, and send:
+             `fetch(url, { method: 'DELETE' })`
+        3) On 204 No Content: hide the modal via `bootstrap.Modal.getInstance(el).hide()`,
+           remove the trainee row/card from the DOM, and display a `role="alert"` success banner.
+        4) On error (404/500): keep the row intact and display a `role="alert"` danger banner.
+      Cancel (`data-bs-dismiss="modal"`) closes the modal safely with zero network requests.
+
+      Assignment 4 Stretch (Second, smaller modal — Remove from Batch):
+        `#removeBatchAliceModal` uses `modal-sm`, `btn-warning`, and calmer wording because
+        removing a trainee from a batch is reversible—their trainee record and score history
+        remain safely stored in MySQL, unlike permanent account deletion (`btn-danger`).
+
+      Assignment 4 Reflection (Real-world mistake prevented):
+        Before today, a single accidental click on a table Delete button could immediately
+        fire `DELETE /api/v1/trainees/1`, permanently wiping a trainee's assessment record
+        with no undo option. Requiring an explicit second click in a modal named after that
+        specific trainee catches misclicks on crowded mobile or desktop action rows before
+        any destructive HTTP request leaves the browser.
+    -->
+    <section aria-labelledby="table-heading">
+      <h2 id="table-heading" class="h5 mb-2">Gradebook Table View (Day 25 Accessibility Preserved)</h2>
+      <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle">
+          <caption class="caption-top fw-bold text-primary">Sprint 1 &amp; Sprint 2 &mdash; Trainee Assessment Scores</caption>
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Score</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Alice Johnson</th>
+              <td>Sprint1-Batch</td>
+              <td>92</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Table actions for Alice Johnson">
+                  <a href="trainee-detail.html?id=1" class="btn btn-outline-primary">View</a>
+                  <button type="button" class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#removeBatchAliceModal">Unassign</button>
+                  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteAliceModal">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bob Verma</th>
+              <td>Sprint1-Batch</td>
+              <td>68</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Table actions for Bob Verma">
+                  <a href="trainee-detail.html?id=2" class="btn btn-outline-primary">View</a>
+                  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteBobModal">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Charlie Nair</th>
+              <td>Sprint2-Batch</td>
+              <td>78</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Table actions for Charlie Nair">
+                  <a href="trainee-detail.html?id=3" class="btn btn-outline-primary">View</a>
+                  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteCharlieModal">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Priya Menon</th>
+              <td>Sprint2-Batch</td>
+              <td>86</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Table actions for Priya Menon">
+                  <a href="trainee-detail.html?id=4" class="btn btn-outline-primary">View</a>
+                  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deletePriyaModal">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Rohan Das</th>
+              <td>Sprint2-Batch</td>
+              <td>76</td>
+              <td>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Table actions for Rohan Das">
+                  <a href="trainee-detail.html?id=5" class="btn btn-outline-primary">View</a>
+                  <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteRohanModal">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tfoot class="table-light fw-bold">
+            <tr>
+              <td colspan="2">Average Score (5 trainees)</td>
+              <td colspan="2">80.0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Confirm-Before-Delete Modals (one distinct modal per trainee row) -->
+    <div class="modal fade" id="deleteAliceModal" tabindex="-1" aria-labelledby="deleteAliceTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 text-danger" id="deleteAliceTitle">Confirm Delete &mdash; Alice Johnson</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Delete <strong>Alice Johnson</strong> permanently? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger js-confirm-delete" data-trainee-id="1" data-delete-url="/api/v1/trainees/1">Delete Alice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deleteBobModal" tabindex="-1" aria-labelledby="deleteBobTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 text-danger" id="deleteBobTitle">Confirm Delete &mdash; Bob Verma</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Delete <strong>Bob Verma</strong> permanently? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger js-confirm-delete" data-trainee-id="2" data-delete-url="/api/v1/trainees/2">Delete Bob</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deleteCharlieModal" tabindex="-1" aria-labelledby="deleteCharlieTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 text-danger" id="deleteCharlieTitle">Confirm Delete &mdash; Charlie Nair</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Delete <strong>Charlie Nair</strong> permanently? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger js-confirm-delete" data-trainee-id="3" data-delete-url="/api/v1/trainees/3">Delete Charlie</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deletePriyaModal" tabindex="-1" aria-labelledby="deletePriyaTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 text-danger" id="deletePriyaTitle">Confirm Delete &mdash; Priya Menon</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Delete <strong>Priya Menon</strong> permanently? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger js-confirm-delete" data-trainee-id="4" data-delete-url="/api/v1/trainees/4">Delete Priya</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="deleteRohanModal" tabindex="-1" aria-labelledby="deleteRohanTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5 text-danger" id="deleteRohanTitle">Confirm Delete &mdash; Rohan Das</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Delete <strong>Rohan Das</strong> permanently? This action cannot be undone.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger js-confirm-delete" data-trainee-id="5" data-delete-url="/api/v1/trainees/5">Delete Rohan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stretch: Smaller, less-severe confirmation modal (Remove from Batch, reversible) -->
+    <div class="modal fade" id="removeBatchAliceModal" tabindex="-1" aria-labelledby="removeBatchAliceTitle" aria-hidden="true">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h6" id="removeBatchAliceTitle">Remove from Batch</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Remove <strong>Alice Johnson</strong> from Sprint1-Batch? Her trainee profile and scores will remain saved.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Keep</button>
+            <button type="button" class="btn btn-warning btn-sm js-confirm-unassign" data-trainee-id="1">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer class="bg-light border-top py-3 mt-4">
@@ -221,3 +435,4 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+
